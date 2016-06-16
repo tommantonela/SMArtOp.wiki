@@ -1,6 +1,6 @@
 ## Supporting Types
 
-Abstract class to represent 2D matrices Provides the signature of all methods and several common implementations.
+The abstract class `Matrix` represents 2D matrices and provides the signature of all methods and several common implementations. Such class can be easily extended to support new Matrix representations. The following table presents the provided Matrix dense and sparse representations.
 
 | Name| Description | Associated Factory |
 | --- | --- | --- |
@@ -12,10 +12,28 @@ Abstract class to represent 2D matrices Provides the signature of all methods an
 | `MatrixSparseTrovePar` | <sub>Representation similar to that of `MatrixSparseTrove` only that provides operations in a multi-threaded manner.</sub> | `FactoryMatrixTrovePar` |
 | `MatrixThreshold` | <sub>This matrix automatically changes it representation between `MatrixSparseHash` and `MatrixFloat` when its sparseness is lower or higher, respectively, than a threshold.</sub> | `FactoryMatrixThreshold` |
 
-
 ## Examples of Usage
 
+Each of presented examples can also be found in the `test` package.
+
+### MatrixFactory
+
+Matrices are created through a Factory. Factories provide an interface for creating families of related or dependent objects without specifying their concrete classes. 
+The first step for creating matrices is defining the Factory class to use:
+
+```java
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
+```
+
+Note that `FactoryMatrixSparseHash` can be replaced by any of the factories presented in the previous section.
+Then, the selected factory is accessed through the `getFactory` method of the class `FactoryMatrixHolder`.
+
 ### Available Constructors
+
+Three alternatives for creating matrices are provided.
+1. Creating an empty matrix providing only their sizes.
+2. 
+
 ### Manual Creation
 ### Cloning Other Matrix
 ### Loading Matrix from File
