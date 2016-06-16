@@ -7,6 +7,7 @@
 
 ## Examples of Usage
 
+### Available Constructors
 ### Manual Creation
 ### Cloning Other Matrix
 ### Loading Matrix from File
