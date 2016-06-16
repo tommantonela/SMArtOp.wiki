@@ -1,5 +1,5 @@
-# Supported Operations
+## Supported Operations
 
-# Supported Implementations
+## Supported Implementations
 
-# Examples of Usage
+## Examples of Usage
