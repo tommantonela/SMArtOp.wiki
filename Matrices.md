@@ -31,10 +31,39 @@ Then, the selected factory is accessed through the `getFactory` method of the cl
 ### Available Constructors
 
 Three alternatives for creating matrices are provided.
-1. Creating an empty matrix providing only their sizes.
-2. 
+1. Creating an empty matrix providing only its row and column size.
+2. Cloning another `Matrix`.
+3. Loading a `Matrix` from a CSV file.
 
 ### Manual Creation
+
+In this example, once the factory is set, the matrix A with 3 rows and 3 columns is created. Then, all values are set.
+Finally, the `Matrix` is printed.
+
+```java
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
+Matrix A = FactoryMatrixHolder.getFactory().createMatrix(3, 3);
+A.setValue(0, 0, 1);
+A.setValue(0, 1, 2);
+A.setValue(0, 2, 3);
+A.setValue(1, 0, 4);
+A.setValue(1, 1, 5);
+A.setValue(1, 2, 6);
+A.setValue(2, 0, 7);
+A.setValue(2, 1, 8);
+A.setValue(2, 2, 9);
+```
+
+Console Output:
+```
+Size: 3 x 3
+1.0 2.0 3.0 
+4.0 5.0 6.0 
+7.0 8.0 9.0 
+```
+
+Code: [TestManualCreation.java](TestMultiplication.java)
+
 ### Cloning Other Matrix
 ### Loading Matrix from File
 ### Saving Matrices
