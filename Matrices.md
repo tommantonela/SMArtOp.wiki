@@ -31,9 +31,9 @@ Then, the selected factory is accessed through the `getFactory` method of the cl
 ### Available Constructors
 
 Three alternatives for creating matrices are provided.
-1. Creating an empty matrix providing only its row and column size.
-2. Cloning another `Matrix`.
-3. Loading a `Matrix` from a CSV file.
+* Creating an empty matrix providing only its row and column size.
+* Cloning an existing `Matrix`.
+* Loading a `Matrix` from a CSV file.
 
 ### Manual Creation
 
