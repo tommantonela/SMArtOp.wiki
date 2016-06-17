@@ -65,5 +65,36 @@ Size: 3 x 3
 Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
 ### Cloning Other Matrix
+
+```java
+//setting of the matrix holder
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());		
+//creating the first Matrix
+Matrix A = FactoryMatrixHolder.getFactory().createMatrix(2, 2);	
+A.setValue(0, 0, 1);
+A.setValue(0, 1, 2);
+A.setValue(1, 0, 4);
+A.setValue(1, 1, 5);
+
+//cloning Matrix A in B
+Matrix B = FactoryMatrixHolder.getFactory().createMatrix(A);
+```
+
+Console Output:
+
+```
+Matrix A
+Size: 2 x 2
+1.0 2.0 
+4.0 5.0 
+
+Matrix B
+Size: 2 x 2
+1.0 2.0 
+4.0 5.0 
+```
+
+Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
 ### Loading Matrix from File
 ### Saving Matrices
