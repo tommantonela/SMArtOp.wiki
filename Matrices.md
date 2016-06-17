@@ -66,6 +66,8 @@ Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/S
 
 ### Cloning Other Matrix
 
+In this case, the `createMatrix` method receives the `Matrix` instance to clone.
+
 ```java
 //setting of the matrix holder
 FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());		
@@ -97,4 +99,101 @@ Size: 2 x 2
 Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
 ### Loading Matrix from File
+
+The software allows to load matrices from disk. The expected format is a CSV file in which the first line contains the number of rows and columns, and then, each remaining line represents a row of the `Matrix` to load. It is important to highlight that the file must contain a dense representation of the matrix. In this case, the `createMatrix` method receives the path of the file containing the `Matrix` to load.
+
+```java
+//setting of the matrix holder
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
+Matrix B = FactoryMatrixHolder.getFactory().createMatrix("matrixA.csv");
+```
+
+Console Output:
+
+```
+Size: 3 x 3
+1.0 2.0 3.0 
+4.0 5.0 6.0 
+7.0 8.0 9.0 
+```
+
+CSV Example: [matrixA.csv](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
+Code: [TestLoadingMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
 ### Saving Matrices
+
+Matrices can be saved in the same CSV format as they can be loaded.
+
+```java
+//setting of the matrix holder
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
+//Creating an identity Matrix of size 3
+Matrix A = FactoryMatrixHolder.getFactory().createIdentity(3);
+//Saving the Matrix to disk
+A.saveToCSV("matrixA.csv");
+```
+
+Code: [TestLoadingMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
+Additionally, `Matrix` objects can be serializated and deserializated directly through `java.io.ObjectOutputStream` and `java.io.ObjectInputStream` classes.
+
+```java
+try {
+	ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("matrixA.bin"));
+	out.writeObject(A);
+	out.close();
+} catch (IOException e) {
+	e.printStackTrace();
+}
+```
+
+Another alternative is to also compress the `Matrix` as it is serialised:
+
+```java
+try {
+	FileOutputStream fileOut = new FileOutputStream("matrixA.gzip");
+	GZIPOutputStream gz = new GZIPOutputStream(fileOut);
+	ObjectOutputStream seri = new ObjectOutputStream(gz);
+	seri.writeObject(A);
+	seri.flush();
+	seri.close();
+	gz.close();
+	fileOut.close();
+} catch (IOException e) {
+	e.printStackTrace();
+}
+```
+
+Finally, matrices can be deserialised as follows:
+
+```java
+ObjectInputStream in;
+Matrix B = null;
+try {
+	in = new ObjectInputStream(new FileInputStream("matrixA.bin"));
+	B = (Matrix) in.readObject();
+	in.close();
+} catch (IOException | ClassNotFoundException e) {
+	e.printStackTrace();
+}
+```
+
+If matrices were also compressed, they have to be deserialised as follows:
+
+```java
+Matrix C = null;
+try {
+	FileInputStream fileIn = new FileInputStream("matrixA.gzip");
+	GZIPInputStream gz = new GZIPInputStream(fileIn);
+	ObjectInputStream in1 = new ObjectInputStream(new BufferedInputStream(gz));
+	C = (Matrix) in1.readObject();
+	in1.close();
+	gz.close();
+	fileIn.close();
+} catch (IOException | ClassNotFoundException e) {
+	e.printStackTrace();
+}
+```
+
+Code: [TestSerialisation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
