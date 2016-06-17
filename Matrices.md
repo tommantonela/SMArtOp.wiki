@@ -62,7 +62,7 @@ Size: 3 x 3
 7.0 8.0 9.0 
 ```
 
-Code: [TestManualCreation.java](TestMultiplication.java)
+Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
 ### Cloning Other Matrix
 ### Loading Matrix from File
