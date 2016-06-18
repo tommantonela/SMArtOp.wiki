@@ -117,6 +117,14 @@ Size: 3 x 3
 7.0 8.0 9.0 
 ```
 
+In this case matrixA.csv should contain:
+```java
+3,3
+1,2,3
+4,5,6
+7,8,9
+```
+
 CSV Example: [matrixA.csv](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
 Code: [TestLoadingMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
