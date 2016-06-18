@@ -78,7 +78,7 @@ A complete implementation of the Feature Selection application can be found in t
 * _epsilon_ = threshold for convergence
 * _K_ = number or percentage of features to select
 
-An example of a properties file can be found in: [example.properties]().
+An example of a properties file can be found in: [properties-file.properties]().
 The path to the properties file is the unique parameter that the execution of the full example requires.
 
 Code: The complete implementation of the Feature Selection Technique can be found in: [FeatureSelection.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java).
