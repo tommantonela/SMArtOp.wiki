@@ -2,7 +2,7 @@
 
 The software supports the following operations between matrices:
 
-Operation | Description | Signature
+Operation | Description | Method Signature
 | --- | --- | --- | 
 Addition |
 Subtraction |
@@ -14,9 +14,9 @@ Inverse |
 Inverse using the Cholesky Method | 
 Laplacian | 
 
-All the presented operations can be accessed through the `MatrixComputation` interface. Additionally, each `Matrix` is able to compute several decompositions:
+All the presented operations can be accessed through the `MatrixComputation` interface. Additionally, each `Matrix` is able to compute several decompositions, which are needed for computing the Inverse:
 
-Operation | Signature
+Operation | Method Signature
 | --- | --- | 
 LU Decomposition | 
 QR Decomposition | 
@@ -26,7 +26,11 @@ Finally, the software also provides means for solving linear equation systems th
 
 ## Supported Implementations
 
-It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. 
+* Serial.
+* Multi-threaded.
+* Distributed.
+
+It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. For the other operations, only Serial and Multi-threaded implementations are provided.
 
 ## Examples of Usage
 
