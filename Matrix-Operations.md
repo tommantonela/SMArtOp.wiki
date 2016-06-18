@@ -11,16 +11,16 @@ Matrix Multiplication | Multiplies two matrices. | `multiply(Matrix,Matrix) : Ma
 Transpose | Computes the transpose of a matrix by interchanging rows with columns. | `transpose(Matrix) : Matrix`
 Transpose Multiplication | Multiplies a Matrix by its transpose avoiding computing first the transpose. | `multiplyByTranspose(Matrix) : Matrix`
 Inverse | Computes the inverse of pseudo-inverse of a matrix. | `inverse(Matrix) : Matrix`
-Inverse using the Cholesky Method | Computes the inverse of a Cholesky matrix, in case it exists. | 'inverseByCholesky(Matrix) : Matrix'
+Inverse using the Cholesky Method | Computes the inverse of a Cholesky matrix, in case it exists. | `inverseByCholesky(Matrix) : Matrix`
 Laplacian | Computes the Laplacian matrix | `laplacian(Matrix) : Matrix`
 
 All the presented operations can be accessed through the `MatrixComputation` interface. Additionally, each `Matrix` is able to compute several decompositions, which are needed for computing its Inverse:
 
 Operation | Method Signature
 | --- | --- | 
-LU Decomposition | 
-QR Decomposition | 
-Cholesky Decomposition | 
+LU Decomposition | `fastLU(int []) : Matrix`
+QR Decomposition | `fastQR(float []) : Matrix`
+Cholesky Decomposition | `fastCholesky() : Matrix`
 
 Finally, the software also provides means for solving linear equation systems through the `MatrixComputation` interface or throught the `Matrix` itself to leverage on the internal structure of such matrix.
 
