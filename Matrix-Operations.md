@@ -83,3 +83,35 @@ Code: [TestMultiplication.java]()
 #### Multi-threaded
 
 ### Distributed Executions
+
+## Operation Logging
+
+The software allows to log every performed operation by means of the Java `Logger` class. By default, 
+
+At the beggining of each operation it is logged:
+* opName: Name of the operations.
+* matrixType: Representation used for the matrix.
+* leftMatrixDim. rows x columns
+* leftMatrixSparsity.
+* rightMatrixDim. rows x columns
+* rightMatrixSparsity.
+
+In case the operation is distributely executed:
+* RowsPerCore: number of rows per task to be executed.
+* NonZerosPerCore: number of non-zeros per task to be executed.
+
+Then, when the operation finishes it is logged:
+* opName.  
+* time. In milliseconds.
+* policy. Policy used for distributing the operations.
+* Result Dimensions.
+* Result Sparsity.
+
+Considering the multiplication example, the logging output is:
+
+```
+Jun 18, 2016 4:35:54 PM matrix.matrixComp.MatrixComputationFD multiply
+INFO: opName: multiply-serial; matrixType: class matrix.factory.FactoryMatrixSparseHash; leftMatrixDim: 3x3; leftMatrixSparsity: 0.0; rightMatrixDim: 3x3; rightMatrixSparsity: 0.0; Sat Jun 18 16:35:54 ART 2016
+Jun 18, 2016 4:35:54 PM matrix.matrixComp.MatrixComputationFD multiply
+INFO: opName: multiply-serial; time: 63; policy null; Result dimensions: 3x3; Result sparsity: 0.0; Sat Jun 18 16:35:54 ART 2016
+```
