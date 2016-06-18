@@ -28,6 +28,8 @@ Addition-Subtraction III | ![ASII](http://mathurl.com/jukt5ee.png) | 8,546 x 8,5
 
 ### Using the provided data
 
+The matrices needed for performing the operations are accessed through the interface `IntData`. An implementation for given the corresponding path loading the Digg dataset is provided through the class `DiggParser`. Additional datasets can be considered by extending the abstract class `Parser` with the corresponding implementations.
+
 ### Computing B
 
 In terms of SMArtOp, the matrix B can be computed as follows:
@@ -67,22 +69,23 @@ Code: The definition of the B matrix according to the CoPost hypothesis can be f
 
 A complete implementation of the Feature Selection application can be found in the `test.featureSelection` package. Such implementation requires providing a `properties` file defining:
 	
-* matrix = matrix type to be used in the executions
-* max_threads = in the case of parallel executions, the factor for multiplying the number of cores and obtaining the total number of threads to create.
-* cluster-physical-cores = number of physical cores of the computer cluster to use
-* policy = policy for distributing the tasks among the computer cores - only when using a distributed alternative
-* dataset = name of dataset to use
-* dataset-path = path of the folder containing the dataset
-* stopwords-path = path of the stopword file
-* strategy = strategy of the feature selection approach
-* granularity-factor = factor for configuring the strategy for creating the parallel tasks
-* path-output = where to store the selected features
-* alpha = controls the row sparseness of the matrix of selected features
-* beta = adjusts the contribution from the homophily hypothesis
-* epsilon = threshold for convergence
-* K = number or percentage of features to select
+* _matrix _= matrix type to be used in the executions
+* _max_threads _= in the case of parallel executions, the factor for multiplying the number of cores and obtaining the total number of threads to create.
+* _cluster-physical-cores_ = number of physical cores of the computer cluster to use
+* _policy _= policy for distributing the tasks among the computer cores - only when using a distributed alternative
+* _dataset _= name of dataset to use
+* _dataset-path_ = path of the folder containing the dataset
+* _stopwords-path_ = path of the stopword file
+* _strategy _= strategy of the feature selection approach
+* _granularity-factor_ = factor for configuring the strategy for creating the parallel tasks
+* _path-output_ = where to store the selected features
+* _alpha _= controls the row sparseness of the matrix of selected features
+* _beta _= adjusts the contribution from the homophily hypothesis
+* _epsilon _= threshold for convergence
+* _K_ = number or percentage of features to select
 
 An example of a properties file can be found in: [example.properties]().
+The path to the properties file is the unique parameter that the execution of the full example requires.
 
 Code: The complete implementation of the Feature Selection Technique can be found in: [FeatureSelection.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java).
 
