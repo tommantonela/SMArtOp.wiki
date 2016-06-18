@@ -78,9 +78,41 @@ Size: 3 x 3
 342.0 366.0 390.0 
 ```
 
-Code: [TestMultiplication.java]()
+Code: [TestMultiplicationSerial.java]()
 
 #### Multi-threaded
+
+The multi-threaded execution requires the definition of the multiplier for defining the number of threads to create. Such number is setted by:
+
+```java
+Configuration.MAX_THREADS = _number;
+```
+
+By default, the multiplier is set to 3. Then, the number of threads to create is computed as:
+```java
+Configuration.MAX_THREADS* Runtime.getRuntime().availableProcessors()
+```
+
+To use the multi-threaded execution, matrices need to be represented as sparse structures. Otherwise, the operations would be serially executed. 
+
+```java
+FactoryMatrixHolder.setFactory(new FactoryMatrixTrovePar());
+Matrix A = FactoryMatrixHolder.getFactory().createMatrix("matrixA.csv");
+Matrix B = FactoryMatrixHolder.getFactory().createMatrix("matrixB.csv");
+MatrixComputation algebraFD = new MatrixComputationSparsePar();
+Configuration.MAX_THREADS = 4;
+Matrix C = algebraFD.multiply(A,B);
+```
+
+Console Output: 
+```java
+Size: 3 x 3
+90.0 96.0 102.0 
+216.0 231.0 246.0 
+342.0 366.0 390.0 
+```
+
+Code: [TestMultiplicationMultiThreaded.java]()
 
 ### Distributed Executions
 
@@ -93,23 +125,23 @@ Configuration.logger.setLevel(Level.OFF);
 ```
 
 At the beggining of each operation it is logged:
-* opName: Name of the operations.
-* matrixType: Representation used for the matrix.
-* leftMatrixDim. rows x columns
-* leftMatrixSparsity.
-* rightMatrixDim. rows x columns
-* rightMatrixSparsity.
+* _opName_. Name of the operations.
+* _matrixType_. Representation used for the matrix.
+* _leftMatrixDim_. rows x columns
+* _leftMatrixSparsity_.
+* _rightMatrixDim_. rows x columns
+* _rightMatrixSparsity_.
 
 In case the operation is distributely executed:
 * RowsPerCore: number of rows per task to be executed.
 * NonZerosPerCore: number of non-zeros per task to be executed.
 
 Then, when the operation finishes it is logged:
-* opName.  
-* time. In milliseconds.
-* policy. Policy used for distributing the operations.
-* Result Dimensions.
-* Result Sparsity.
+* _opName_.  
+* _time_. In milliseconds.
+* _policy_. Policy used for distributing the operations.
+* _Result Dimensions_.
+* _Result Sparsity_.
 
 Considering the multiplication example, the logging output is:
 
