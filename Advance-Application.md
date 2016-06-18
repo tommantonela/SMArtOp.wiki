@@ -37,7 +37,7 @@ In terms of SMArtOp, the matrix B can be computed as follows:
 ```java
 Matrix A = data.getPcoPost();
 A = algebra.multiplyByTranspose(algebra.transpose(A)); // Pt x P - M.Multiplication I
-A = algebra.laplacian(A); // Laplacian A - Addition-Subtraction I & Addition-Subtraction II
+A = algebra.laplacian(A); // Laplacian A - Addition-Subtraction I & II
 
 Matrix aux = algebra.multiply(beta, data.getXpostFeature()); //beta x F 
 aux = algebra.multiply(aux, A); //M. Multiplication II
