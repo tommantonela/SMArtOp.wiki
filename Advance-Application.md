@@ -1,6 +1,8 @@
 ## Feature Selection Application
 
-![equation](http://mathurl.com/5euwuy)
+![B](http://mathurl.com/hmj3b9z.png)
+
+![E](http://mathurl.com/zaaf86x.png)
 
 ## Dataset
 
@@ -9,9 +11,15 @@ The dataset can also be downloaded from: http://ame2.asu.edu/students/lin/code/k
 
 The sizes and sparseness levels of the matrices involved in computing the matrix B for the Digg dataset are defined as follows:
 
-| Name| Description | Associated Factory |
-| --- | --- | --- |
-| `MatrixFloat` | <sub>Provides a dense Implementation of a `float Matrix`. It is assumed to be fully completed.</sub>| `FactoryMatrixDefault` | 
+Operation | Matrices | Size | Sparseness
+| --- | --- | --- | --- |
+Matrix  Multiplication I | ![MMI](http://mathurl.com/h2stekl.png) | 42,843 x 42,843 | 99.55%
+Addition-Subtraction II | ![ASI](http://mathurl.com/hbas55n.png) | 42,843 x 42,843 | 99.55%
+Matrix  Multiplication II | ![MMII](http://mathurl.com/z92tn2g.png) | 8,546 x 42,843 | 94.80%
+Matrix  Multiplication III | ![MMII](http://mathurl.com/jpvc96t.png) | 8,546 x 8,546 | 66.94%
+Matrix  Multiplication IV | ![MMIV](http://mathurl.com/zcg6aqb.png) | 8,546 x 8,546 | 99.47%
+Addition-Subtraction III | ![ASII](http://mathurl.com/jukt5ee.png) | 8,546 x 8,546 | 66.95%
+
 
 ## Coding Example
 
