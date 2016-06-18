@@ -86,7 +86,11 @@ Code: [TestMultiplication.java]()
 
 ## Operation Logging
 
-The software allows to log every performed operation by means of the Java `Logger` class. By default, 
+The software allows to log every performed operation by means of an instance of the Java `Logger` class located in the `Configuration` class. By default, the logger is set to logged everything. The logger can be disable by setting:
+
+```java
+Configuration.logger.setLevel(Level.OFF);
+```
 
 At the beggining of each operation it is logged:
 * opName: Name of the operations.
