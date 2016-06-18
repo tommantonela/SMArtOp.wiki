@@ -26,7 +26,11 @@ Finally, the software also provides means for solving linear equation systems th
 
 ## Supported Implementations
 
+It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. 
+
 ## Examples of Usage
+
+The following Sections exemplify how to perform arithmetic operations (particularly, a matrix multiplication) between matrices according to each of the provided implementations. 
 
 ### Local Executions
 
