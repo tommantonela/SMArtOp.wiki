@@ -63,19 +63,19 @@ Code: The definition of the B matrix according to the CoPost hypothesis can be f
 
 A complete implementation of the Feature Selection application can be found in the `test.featureSelection` package. Such implementation requires providing a `properties` file defining:
 	
-* _matrix _= matrix type to be used in the executions
-* _max_threads _= in the case of parallel executions, the factor for multiplying the number of cores and obtaining the total number of threads to create.
+* _matrix_ = matrix type to be used in the executions
+* _max_threads_ = in the case of parallel executions, the factor for multiplying the number of cores and obtaining the total number of threads to create.
 * _cluster-physical-cores_ = number of physical cores of the computer cluster to use
-* _policy _= policy for distributing the tasks among the computer cores - only when using a distributed alternative
-* _dataset _= name of dataset to use
+* _policy_ = policy for distributing the tasks among the computer cores - only when using a distributed alternative
+* _dataset_ = name of dataset to use
 * _dataset-path_ = path of the folder containing the dataset
 * _stopwords-path_ = path of the stopword file
-* _strategy _= strategy of the feature selection approach
+* _strategy_ = strategy of the feature selection approach
 * _granularity-factor_ = factor for configuring the strategy for creating the parallel tasks
 * _path-output_ = where to store the selected features
-* _alpha _= controls the row sparseness of the matrix of selected features
-* _beta _= adjusts the contribution from the homophily hypothesis
-* _epsilon _= threshold for convergence
+* _alpha_ = controls the row sparseness of the matrix of selected features
+* _beta_ = adjusts the contribution from the homophily hypothesis
+* _epsilon_ = threshold for convergence
 * _K_ = number or percentage of features to select
 
 An example of a properties file can be found in: [example.properties]().
