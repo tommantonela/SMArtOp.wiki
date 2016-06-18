@@ -49,7 +49,7 @@ Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //M. Multiplicat
 Matrix B = algebra.add(X, aux); //Addition-Subtraction III
 ```
 
-Considering a `Matrix` representation of `XX` and a Serial execution of the operations, the console output would be:
+Considering a `Matrix` representation of `MatrixSparseTrovePar` and a Multi-threaded execution of the operations, the console output would be:
 
 ```
 TODO!
