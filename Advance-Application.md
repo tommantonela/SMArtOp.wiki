@@ -35,23 +35,20 @@ The matrices needed for performing the operations are accessed through the inter
 In terms of SMArtOp, the matrix B can be computed as follows:
 
 ```java
-@Override
-protected Matrix computeB(IntData data) {	
+Matrix A = data.getPcoPost();
+A = algebra.multiplyByTranspose(algebra.transpose(A)); // Pt x P -- Matrix Multiplication I
+A = algebra.laplacian(A); // Laplacian A -- Addition-Subtraction I & Addition-Subtraction II
 
-	Matrix A = data.getPcoPost();
-	A = algebra.multiplyByTranspose(algebra.transpose(A)); // Pt x P -- Matrix Multiplication I
-	A = algebra.laplacian(A); // Laplacian A -- Addition-Subtraction I & Addition-Subtraction II
+Matrix aux = algebra.multiply(beta, data.getXpostFeature()); //beta x F 
+aux = algebra.multiply(aux, A); //Matrix Multiplication II
 
-	Matrix aux = algebra.multiply(beta, data.getXpostFeature()); //beta x F 
-	aux = algebra.multiply(aux, A); //Matrix Multiplication II
+Matrix Ftrans = algebra.transpose(data.getFpostFeature()); 
+aux = algebra.multiply(aux,Ftrans); //Matrix Multiplication III
 
-	Matrix Ftrans = algebra.transpose(data.getFpostFeature()); 
-	aux = algebra.multiply(aux,Ftrans); //Matrix Multiplication III
-
-	Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //Matrix Multiplication IV 
-	Matrix B = algebra.add(X, aux); //Addition-Subtraction III
+Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //Matrix Multiplication IV 
+Matrix B = algebra.add(X, aux); //Addition-Subtraction III
 		
-	return B;
+return B;
 }
 ```
 
