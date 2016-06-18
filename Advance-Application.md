@@ -49,12 +49,6 @@ Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //M. Multiplicat
 Matrix B = algebra.add(X, aux); //Addition-Subtraction III
 ```
 
-Considering a `Matrix` representation of `MatrixSparseTrovePar` and a Multi-threaded execution of the operations, the console output would be:
-
-```
-TODO!
-```
-
 Note that the presented example does not include neither the setting of the `Matrix` type nor the `MatrixComputation` type.
 
 Code: The definition of the B matrix according to the CoPost hypothesis can be found in: [CoPost.java]().
