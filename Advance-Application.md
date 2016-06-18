@@ -28,7 +28,8 @@ Addition-Subtraction III | ![ASII](http://mathurl.com/jukt5ee.png) | 8,546 x 8,5
 
 ### Using the provided data
 
-The matrices needed for performing the operations are accessed through the interface `IntData`. An implementation for given the corresponding path loading the Digg dataset is provided through the class `DiggParser`. Additional datasets can be considered by extending the abstract class `Parser` with the corresponding implementations.
+The matrices needed for performing the operations are accessed through the interface `IntData`. An implementation for accessing the Digg dataset is provided through the class `DiggParser`. 
+Additional datasets can be considered by extending the abstract class `Parser` with the corresponding implementations.
 
 ### Computing B
 
