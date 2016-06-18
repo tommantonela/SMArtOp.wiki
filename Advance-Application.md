@@ -47,9 +47,6 @@ aux = algebra.multiply(aux,Ftrans); //Matrix Multiplication III
 
 Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //Matrix Multiplication IV 
 Matrix B = algebra.add(X, aux); //Addition-Subtraction III
-		
-return B;
-}
 ```
 
 Considering a `Matrix` representation of `XX` and a Serial execution of the operations, the console output would be:
