@@ -1,5 +1,9 @@
 ## Feature Selection Application
 
+One domain that requires the efficient computation of sparse-matrix operations is large-scale text analysis in social environments, in which high-dimensional data is frequent in the form of document-term matrices. Text learning is often susceptible to the problem known as the curse of dimensionality, which refers to the increasing computational complexity of problems as the data that needs to be accessed grows exponentially regarding the underlying space dimension. Furthermore, as the data dimensionality increases, the volume of the feature space increases rapidly, so that the available data becomes sparse. Feature selection aims at enhancing predictive models and speeding-up data mining algorithms by choosing a small subset of relevant features according to a certain evaluation criterion. 
+
+In this context, the presented software can be used in the context of a feature selection application. Particularly, the performance of the software was evaluated considering the feature selection approach presented by [Tang et al.](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.366.2256&rep=rep1&type=pdf). According to the authors, social media data analysis and social correlation theories such as homophily and social influence, suggests the existence of four types of relations: Co-Post (posts written by the same user share the same topic), Co-Following (if two users follow the same user, their posts are likely to be topically related), Co-Followed (if two users are followed by the same user, their posts are likely to be topically related) and Following (relations between users are based on the relatedness of the post's topics). For each type of relation, the authors proposed a hypothesis to study how they affect the feature selection process, which were based on big-scale matrices and arithmetic operations between them. The feature selection process included the computation of specific matrices according to the chosen hypothesis, and then, the iterative modification of data until convergence is reached. Particularly, this example focuses on the first part of the feature selection algorithm, i.e. the definition of the matrices specific the Co-Post relation hypothesis, which involves the definition of two matrices, denoted B and E: 
+
 ![B](http://mathurl.com/hmj3b9z.png)
 
 ![E](http://mathurl.com/zaaf86x.png)
@@ -20,10 +24,69 @@ Matrix  Multiplication III | ![MMII](http://mathurl.com/jpvc96t.png) | 8,546 x 8
 Matrix  Multiplication IV | ![MMIV](http://mathurl.com/zcg6aqb.png) | 8,546 x 8,546 | 99.47%
 Addition-Subtraction III | ![ASII](http://mathurl.com/jukt5ee.png) | 8,546 x 8,546 | 66.95%
 
-
 ## Coding Example
 
-## Results
+### Using the provided data
 
-A more comprenhensive description of the obtained results can be found at:
+### Computing B
+
+In terms of SMArtOp, the matrix B can be computed as follows:
+
+```java
+@Override
+protected Matrix computeB(IntData data) {	
+
+	Matrix A = data.getPcoPost();
+	A = algebra.multiplyByTranspose(algebra.transpose(A)); // Pt x P -- Matrix Multiplication I
+	A = algebra.laplacian(A); // Laplacian A -- Addition-Subtraction I & Addition-Subtraction II
+
+	Matrix aux = algebra.multiply(beta, data.getXpostFeature()); //beta x F 
+	aux = algebra.multiply(aux, A); //Matrix Multiplication II
+
+	Matrix Ftrans = algebra.transpose(data.getFpostFeature()); 
+	aux = algebra.multiply(aux,Ftrans); //Matrix Multiplication III
+
+	Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //Matrix Multiplication IV 
+	Matrix B = algebra.add(X, aux); //Addition-Subtraction III
+		
+	return B;
+}
+```
+
+Considering a `Matrix` representation of `XX` and a Serial execution of the operations, the console output would be:
+
+```
+TODO!
+```
+
+Note that the presented example does not include neither the setting of the `Matrix` type nor the `MatrixComputation` type.
+
+Code: The definition of the B matrix according to the CoPost hypothesis can be found in: [CoPost.java]().
+
+# Complete Feature Selection Application Example
+
+A complete implementation of the Feature Selection application can be found in the `test.featureSelection` package. Such implementation requires providing a `properties` file defining:
+	
+* matrix = matrix type to be used in the executions
+* max_threads = in the case of parallel executions, the factor for multiplying the number of cores and obtaining the total number of threads to create.
+* cluster-physical-cores = number of physical cores of the computer cluster to use
+* policy = policy for distributing the tasks among the computer cores - only when using a distributed alternative
+* dataset = name of dataset to use
+* dataset-path = path of the folder containing the dataset
+* stopwords-path = path of the stopword file
+* strategy = strategy of the feature selection approach
+* granularity-factor = factor for configuring the strategy for creating the parallel tasks
+* path-output = where to store the selected features
+* alpha = controls the row sparseness of the matrix of selected features
+* beta = adjusts the contribution from the homophily hypothesis
+* epsilon = threshold for convergence
+* K = number or percentage of features to select
+
+An example of a properties file can be found in: [example.properties]().
+
+Code: The complete implementation of the Feature Selection Technique can be found in: [FeatureSelection.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java).
+
+## Experimental Results
+
+A more comprenhensive description of the evaluation of the software considering the proposed Feature Selection application and the obtained results can be found at:
 A. Tommasel, C. Mateos, D. Godoy, and A. Zunino. [Sparse-matrix arithmetic operations in computer clusters: A text feature selection application](http://dx.doi.org/10.1109/ARGENCON.2014.6868535). In Proceedings of the 2nd IEEE ARGENCON, pages 458–463, June 2014. 
