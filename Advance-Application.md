@@ -36,16 +36,16 @@ In terms of SMArtOp, the matrix B can be computed as follows:
 
 ```java
 Matrix A = data.getPcoPost();
-A = algebra.multiplyByTranspose(algebra.transpose(A)); // Pt x P -- Matrix Multiplication I
-A = algebra.laplacian(A); // Laplacian A -- Addition-Subtraction I & Addition-Subtraction II
+A = algebra.multiplyByTranspose(algebra.transpose(A)); // Pt x P - M.Multiplication I
+A = algebra.laplacian(A); // Laplacian A - Addition-Subtraction I & Addition-Subtraction II
 
 Matrix aux = algebra.multiply(beta, data.getXpostFeature()); //beta x F 
-aux = algebra.multiply(aux, A); //Matrix Multiplication II
+aux = algebra.multiply(aux, A); //M. Multiplication II
 
 Matrix Ftrans = algebra.transpose(data.getFpostFeature()); 
-aux = algebra.multiply(aux,Ftrans); //Matrix Multiplication III
+aux = algebra.multiply(aux,Ftrans); //M. Multiplication III
 
-Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //Matrix Multiplication IV 
+Matrix X = algebra.multiplyByTranspose(data.getXpostFeature()); //M. Multiplication IV 
 Matrix B = algebra.add(X, aux); //Addition-Subtraction III
 ```
 
