@@ -36,9 +36,49 @@ It is important to highlight that the distributed implementation is only availab
 
 The following Sections exemplify how to perform arithmetic operations (particularly, a matrix multiplication) between matrices according to each of the provided implementations. 
 
+In all illusttated examples, matrices A and B are defined as:
+
+Matrix A:
+```
+3,3
+1,2,3
+4,5,6
+7,8,9
+```
+CSV for Matrix A: [matrixA.csv]()
+
+Matrix B:
+```
+3,3
+11,12,13
+14,15,16
+17,18,19
+```
+CSV for Matrix B: [matrixB.csv]()
+
 ### Local Executions
 
 #### Serial
+
+```java
+//setting of the matrix holder
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
+Matrix A = FactoryMatrixHolder.getFactory().createMatrix("matrixA.csv");
+Matrix B = FactoryMatrixHolder.getFactory().createMatrix("matrixB.csv");
+MatrixComputation algebraFD = new MatrixComputationFD();
+Matrix C = algebraFD.multiply(A,B);
+System.out.println(C);
+```
+
+Console Output: 
+```java
+Size: 3 x 3
+90.0 96.0 102.0 
+216.0 231.0 246.0 
+342.0 366.0 390.0 
+```
+
+Code: [TestMultiplication.java]()
 
 #### Multi-threaded
 
