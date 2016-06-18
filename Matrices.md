@@ -102,6 +102,17 @@ Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SM
 
 The software allows to load matrices from disk. The expected format is a CSV file in which the first line contains the number of rows and columns, and then, each remaining line represents a row of the `Matrix` to load. It is important to highlight that the file must contain a dense representation of the matrix. In this case, the `createMatrix` method receives the path of the file containing the `Matrix` to load.
 
+For example, let's consider the following file: matrixA.csv
+
+```java
+3,3
+1,2,3
+4,5,6
+7,8,9
+```
+
+Then, when loading such file:
+
 ```java
 //setting of the matrix holder
 FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
@@ -115,14 +126,6 @@ Size: 3 x 3
 1.0 2.0 3.0 
 4.0 5.0 6.0 
 7.0 8.0 9.0 
-```
-
-In this case matrixA.csv should contain:
-```java
-3,3
-1,2,3
-4,5,6
-7,8,9
 ```
 
 CSV Example: [matrixA.csv](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
