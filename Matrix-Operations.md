@@ -226,13 +226,13 @@ MaxNodos Job -- 5
 0
 Complete: 3 out of 3 -- Sat Jun 18 23:42:02 ART 2016
 
+Jun 18, 2016 11:42:02 PM matrix.matrixComp.MatrixComputationSparseDistributed multiply
+INFO: opName: multiply-distributed; time: 8664; policy class matrix.distributionPolicy.TaskSplitPolicyMode; Result dimensions: 3x3; Result sparsity: 0.0; Sat Jun 18 23:42:02 ART 2016
+
 Size: 3 x 3
 90.0 96.0 102.0 
 216.0 231.0 246.0 
 342.0 366.0 390.0 
-
-Jun 18, 2016 11:42:02 PM matrix.matrixComp.MatrixComputationSparseDistributed multiply
-INFO: opName: multiply-distributed; time: 8664; policy class matrix.distributionPolicy.TaskSplitPolicyMode; Result dimensions: 3x3; Result sparsity: 0.0; Sat Jun 18 23:42:02 ART 2016
 ```
 
 Code: [TestMultiplicationDistributed.java]()
