@@ -105,9 +105,9 @@ To use the multi-threaded execution, matrices need to be represented as sparse s
 FactoryMatrixHolder.setFactory(new FactoryMatrixTrovePar());
 Matrix A = FactoryMatrixHolder.getFactory().createMatrix("matrixA.csv");
 Matrix B = FactoryMatrixHolder.getFactory().createMatrix("matrixB.csv");
-MatrixComputation algebraFD = new MatrixComputationSparsePar();
+MatrixComputation algebraSP = new MatrixComputationSparsePar();
 Configuration.MAX_THREADS = 4;
-Matrix C = algebraFD.multiply(A,B);
+Matrix C = algebraSP.multiply(A,B);
 ```
 
 Console Output: 
@@ -129,6 +129,61 @@ The software provides support for implementing any middleware for distributing t
 * `ITask`.
 
 Additionally, an implementation for supporting the [JPPF Middleware](http://jppf.org/) V3 is provided. Suplementary code supporting V5 can be found [here]().
+For using this implementations, a JPPF grid needs to started, as follows.
+
+* _Step 1._ Go to the JPPF-XX-driver folder and open a command prompt or shell console. Run "startDriver.bat" on Windows or “./startDriver.sh.” on Linux/Unix. The console output will be:
+```
+driver process id: 6112, uuid: 4DC8135C-A22D-2545-E615-C06ABBF04065
+management initialized and listening on port 11191
+ClientClassServer initialized
+NodeClassServer initialized
+ClientJobServer initialized
+NodeJobServer initialized
+Acceptor initialized
+-  accepting plain connections on port 11111
+- accepting secure connections on port 11443
+JPPF Driver initialization complete
+```
+After the lines are printed, the server is ready to process job requests.
+
+* _Step 2._ Go to the JPPF-XX-node folder and open a command prompt or shell console. Run "startNode.bat" on Windows or “./startNode.sh.” on Linux/Unix. The console output will be:
+```
+node process id: 3336, uuid: 4B7E4D22-BDA9-423F-415C-06F98F1C7B6F
+Attempting connection to the class server at localhost:11111
+Reconnected to the class server
+JPPF Node management initialized
+Attempting connection to the node server at localhost:11111
+Reconnected to the node server
+Node successfully initialized
+```
+
+Together, this node and the server constitute the smallest JPPF grid that can be deployed. Tipically, one client will be started for each computer in the grid cluster. A more detailed explanation can be found [here](http://jppf.org/doc/5.1/index.php?title=A_first_taste_of_JPPF#Running_the_application).
+
+After the server and at least one node are deployed, the distributed implementation of operations can be run. A few parameters need to be defined:
+
+* Policy. Defines the strategy for distributing the parallel tasks. It can initialised as `new TaskSplitPolicyStatic()`, `new TaskSplitPolicyMode()`, `new TaskSplitPolicyRowSparseness()` or `new TaskSplitPolicyST()`. The semantics of each strategy can de found in [Sparse-matrix arithmetic operations in computer clusters: A text feature selection application](http://dx.doi.org/10.1109/ARGENCON.2014.6868535). By default, it is set to `TaskSplitPolicyStatic`.
+```java
+Configuration.policy = new TaskSplitPolicyST();
+```
+* Granularity Factor. Needed for two policies. It defines the extend to which the operation is split into tasks, i.e. the granularity of the split operation. By default, it is set to 1.
+```java
+Configuration.GRANULARITY_FACTOR = _number;
+```
+* Physical Cores. The number of physical cores in the cluster. Used for computing the number of tasks to create and execute. By default, it is set to 5.
+```java
+Configuration.CLUSTER_PHYSICAL_CORES = _number;
+```
+
+Now, the code for distributedly multiplying to matrices:
+
+```java
+```
+
+Console Output:
+```java
+```
+
+Code: [TestMultiplicationDistributed.java]()
 
 ## Operation Logging
 
