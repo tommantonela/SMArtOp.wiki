@@ -122,6 +122,14 @@ Code: [TestMultiplicationMultiThreaded.java]()
 
 ### Distributed Executions
 
+The software provides support for implementing any middleware for distributing tasks among computer clusters. In such cases, four interfaces need to be implemented:
+* `AdapterDistribution`.
+* `AsynchronousTaskResultListener`.
+* `IDataShared`.
+* `ITask`.
+
+Additionally, an implementation for supporting the [JPPF Middleware](http://jppf.org/) V3 is provided. Suplementary code supporting V5 can be found [here]().
+
 ## Operation Logging
 
 The software allows to log every performed operation by means of an instance of the Java `Logger` class located in the `Configuration` class. By default, the logger is set to logged everything. The logger can be disable by setting:
