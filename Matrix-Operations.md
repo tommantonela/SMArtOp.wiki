@@ -175,15 +175,64 @@ Configuration.GRANULARITY_FACTOR = _number;
 ```java
 Configuration.CLUSTER_PHYSICAL_CORES = _number;
 ```
+* Max Nodes. Maximum number of nodes to be used for distributing the tasks. By default, it is set to 5.
+```java
+Configuration.MAX_NODES= _number;
+```
 
-Now, the code for distributedly multiplying to matrices:
+Now, the code for multiplying to matrices by means of JPPF:
 
 ```java
+//setting of the matrix holder
+FactoryMatrixHolder.setFactory(new FactoryMatrixTrovePar());
 
+Matrix A = FactoryMatrixHolder.getFactory().createMatrix("matrixA.csv");
+Matrix B = FactoryMatrixHolder.getFactory().createMatrix("matrixB.csv");
+
+MatrixComputation algebraJPPF = new MatrixComputationSparseDistributed(new AdapterDistributionJPPFImp());
+
+//Remember that each setting has a defult value
+Configuration.policy = new TaskSplitPolicyMode();
+Configuration.CLUSTER_PHYSICAL_CORES = 1;
+
+Matrix C = algebraJPPF.multiply(A, B);
+
+System.out.println(C);
 ```
+Note that the mechanisms for distributing the tasks are almost transparent to the final user of the software.
 
 Console Output:
 ```java
+client process id: 38968
+Jun 18, 2016 11:41:54 PM matrix.distributionPolicy.TaskSplitPolicyMode getAlpha
+INFO: ----- SPARSITY - Avg 0.0 - st 0.0 - mode 0.0
+Jun 18, 2016 11:41:55 PM matrix.distributionPolicy.TaskSplitPolicyRowSparseness getTasksForAddOrSubstract
+INFO: ----- ALFA - 1.0 - BETA - 1.0 - DEN 3.0 - RES: 3
+Jun 18, 2016 11:41:56 PM matrix.matrixComp.MatrixComputationSparseDistributed multiply
+INFO: opName: multiply-distributed; matrixType: class matrix.factory.FactoryMatrixTrovePar; leftMatrixDim: 3x3; leftMatrixSparsity: 0.0; rightMatrixDim: 3x3; rightMatrixSparsity: 0.0; RowsPerCore :1; NonZerosPerCore :3; Sat Jun 18 23:41:55 ART 2016
+Jun 18, 2016 11:41:56 PM matrix.matrixComp.MatrixComputationSparseDistributed createTasks
+INFO: Creating multiply task for: [0,1] nonZeros=3
+Jun 18, 2016 11:41:56 PM matrix.matrixComp.MatrixComputationSparseDistributed createTasks
+INFO: Creating multiply task for: [1,2] nonZeros=3
+Jun 18, 2016 11:41:56 PM matrix.matrixComp.MatrixComputationSparseDistributed createTasks
+INFO: Creating multiply task for: [2,3] nonZeros=3
+MaxNodos Job -- 5
+[client: driver-1 - ClassServer] Attempting connection to the class server at Anto-Note:11111
+[client: driver-1 - ClassServer] Reconnected to the class server
+[client: driver-1 - TasksServer] Attempting connection to the JPPF task server at 10.0.0.7:11111
+[client: driver-1 - TasksServer] Reconnected to the JPPF task server
+1
+2
+0
+Complete: 3 out of 3 -- Sat Jun 18 23:42:02 ART 2016
+
+Size: 3 x 3
+90.0 96.0 102.0 
+216.0 231.0 246.0 
+342.0 366.0 390.0 
+
+Jun 18, 2016 11:42:02 PM matrix.matrixComp.MatrixComputationSparseDistributed multiply
+INFO: opName: multiply-distributed; time: 8664; policy class matrix.distributionPolicy.TaskSplitPolicyMode; Result dimensions: 3x3; Result sparsity: 0.0; Sat Jun 18 23:42:02 ART 2016
 ```
 
 Code: [TestMultiplicationDistributed.java]()
