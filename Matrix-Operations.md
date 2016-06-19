@@ -22,13 +22,19 @@ LU Decomposition | `fastLU(int []) : Matrix`
 QR Decomposition | `fastQR(float []) : Matrix`
 Cholesky Decomposition | `fastCholesky() : Matrix`
 
-Finally, the software also provides means for solving linear equation systems through the `MatrixComputation` interface or throught the `Matrix` itself to leverage on the internal structure of such matrix.
+Finally, the software also provides means for solving linear equation systems through the `MatrixComputation` interface or throught the `Matrix` itself to leverage on the internal structure of such matrix. Note that generic algorithms for computing the decompositions are also provided in one implementation of the `MatrixComputation` interface.
 
 ## Supported Implementations
 
-* Serial.
-* Multi-threaded.
-* Distributed.
+* Serial. Operations are implemented by `MatrixComputationFD` and `MatrixComputationSparse`. In the first case, operations are implemented disregarding the representation chosen for the matrix. As a result, the same algorithm is used for both dense and sparse matrix representations. On the contrary, `MatrixComputationSparse` leverages on the internal representation of matrices to for improving the efficiency of operations. `MatrixComputationFD` also provides generic algorithms for decomposing matrices and solving linear systems.
+
+* Multi-threaded. Operations are implemented by `MatrixComputationSparsePar`. Provides multi-threaded implementations of operations. For fully leveraging on this operations, it has to be used in combination with the `MatrixSparseHashPar` and `MatrixSparseTrovePar` matrix representations.
+
+* Distributed. Operations are implemented by `MatrixComputationSparseDistributed`. Then, `MatrixComputationSparseDistributedDynamic` and `MatrixComputationSparseDistributedDynamicSorted` offer additional alternatives for choosing how to distribute the tasks to be executed. Particularly, they propose different alternatives to balance work-load of each parallel task.
+   * `MatrixComputationSparseDistributed`. Creates tasks by assigning an equal number of rows to each tasks, regardless of the number of invidual element-to-element they have to perform. 
+   * `MatrixComputationSparseDistributedDynamic`. Creates tasks by assigning the same fixed number of non-zero elements to operate with, regardless the number of rows involved.
+   * `MatrixComputationSparseDistributedDynamicSorted`. Similar to the previous alternative, but sorts the rows in ascending order according to their number of non-zero elements.
+
 
 It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. For the other operations, considering their programming complexity, only Serial and Multi-threaded implementations are provided.
 
