@@ -40,7 +40,7 @@ It is important to highlight that the distributed implementation is only availab
 
 ## Examples of Usage
 
-The following Sections exemplify how to perform arithmetic operations (particularly, a matrix multiplication) between matrices according to each of the provided implementations. 
+The following Sections exemplify how to perform arithmetic operations (particularly, a matrix multiplication) between matrices according to each of the provided implementations. Note that the usage of the other supported operations is analogous to the multiplication of matrices.
 
 In all illusttated examples, matrices A and B are defined as:
 
