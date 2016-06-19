@@ -123,10 +123,12 @@ Code: [TestMultiplicationMultiThreaded.java]()
 ### Distributed Executions
 
 The software provides support for implementing any middleware for distributing tasks among computer clusters. In such cases, four interfaces need to be implemented:
-* `AdapterDistribution`.
-* `AsynchronousTaskResultListener`.
-* `IDataShared`.
-* `ITask`.
+* `AdapterDistribution`. Defines the methods for executing an operation in a distributed fashion.
+* `AsynchronousTaskResultListener`. Provides a helper for implementing the asynchronous result matrix reconstruction.
+* `IDataShared`. Provides a common protocol for sharing data across the cluster.
+* `ITask`. Provides a common interface for all matrix operation sub-tasks that can be run in a distributed fashion.
+
+More detailed documentation and examples of usage can be found in the [API Documentation](http://tommantonela.github.io/SMArtOp/doc/).
 
 Additionally, an implementation for supporting the [JPPF Middleware](http://jppf.org/) V3 is provided. Suplementary code supporting V5 can be found [here]().
 For using this implementations, a JPPF grid needs to started, as follows.
@@ -159,7 +161,7 @@ Node successfully initialized
 
 Together, this node and the server constitute the smallest JPPF grid that can be deployed. Tipically, one client will be started for each computer in the grid cluster. A more detailed explanation can be found [here](http://jppf.org/doc/5.1/index.php?title=A_first_taste_of_JPPF#Running_the_application).
 
-After the server and at least one node are deployed, the distributed implementation of operations can be run. A few parameters need to be defined:
+After the server and at least one node are deployed, the distributed implementation of operations can be run. A few settings need to be defined:
 
 * Policy. Defines the strategy for distributing the parallel tasks. It can initialised as `new TaskSplitPolicyStatic()`, `new TaskSplitPolicyMode()`, `new TaskSplitPolicyRowSparseness()` or `new TaskSplitPolicyST()`. The semantics of each strategy can de found in [Sparse-matrix arithmetic operations in computer clusters: A text feature selection application](http://dx.doi.org/10.1109/ARGENCON.2014.6868535). By default, it is set to `TaskSplitPolicyStatic`.
 ```java
@@ -177,6 +179,7 @@ Configuration.CLUSTER_PHYSICAL_CORES = _number;
 Now, the code for distributedly multiplying to matrices:
 
 ```java
+
 ```
 
 Console Output:
