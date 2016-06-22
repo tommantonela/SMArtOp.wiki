@@ -26,7 +26,7 @@ Finally, the software also provides means for solving linear equation systems th
 
 ## Supported Implementations
 
-* Serial. Operations are implemented by `MatrixComputationFD` and `MatrixComputationSparse`. In the first case, operations are implemented disregarding the representation chosen for the matrix. As a result, the same algorithm is used for both dense and sparse matrix representations. On the contrary, `MatrixComputationSparse` leverages on the internal representation of matrices to for improving the efficiency of operations. `MatrixComputationFD` also provides generic algorithms for decomposing matrices and solving linear systems.
+* Sequential. Operations are implemented by `MatrixComputationFD` and `MatrixComputationSparse`. In the first case, operations are implemented disregarding the representation chosen for the matrix. As a result, the same algorithm is used for both dense and sparse matrix representations. On the contrary, `MatrixComputationSparse` leverages on the internal representation of matrices to for improving the efficiency of operations. `MatrixComputationFD` also provides generic algorithms for decomposing matrices and solving linear systems.
 
 * Multi-threaded. Operations are implemented by `MatrixComputationSparsePar`. Provides multi-threaded implementations of operations. For fully leveraging on this operations, it has to be used in combination with the `MatrixSparseHashPar` and `MatrixSparseTrovePar` matrix representations.
 
@@ -36,7 +36,7 @@ Finally, the software also provides means for solving linear equation systems th
    * `MatrixComputationSparseDistributedDynamicSorted`. Similar to the previous alternative, but sorts the rows in ascending order according to their number of non-zero elements.
 
 
-It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. For the other operations, considering their programming complexity, only Serial and Multi-threaded implementations are provided.
+It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. For the other operations, considering their programming complexity, only Sequential and Multi-threaded implementations are provided.
 
 ## Examples of Usage
 
@@ -64,7 +64,7 @@ CSV for Matrix B: [matrixB.csv]()
 
 ### Local Executions
 
-#### Serial
+#### Sequential
 
 ```java
 //setting of the matrix holder
@@ -99,7 +99,7 @@ By default, the multiplier is set to 3. Then, the number of threads to create is
 Configuration.MAX_THREADS* Runtime.getRuntime().availableProcessors()
 ```
 
-To use the multi-threaded execution, matrices need to be represented as sparse structures. Otherwise, the operations would be serially executed. 
+To use the multi-threaded execution, matrices need to be represented as sparse structures. Otherwise, the operations would be sequentially executed. 
 
 ```java
 FactoryMatrixHolder.setFactory(new FactoryMatrixTrovePar());
