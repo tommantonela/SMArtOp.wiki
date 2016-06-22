@@ -6,7 +6,7 @@ Welcome to the SMArtOp wiki! SMArtOp is a Java library for dividing the processi
 
 * Diverse dense and sparse Matrix representations.
 * Traditional arithmetic operations between matrices (addition, subtraction, multiplication, multiplication by scalar, inverse, transpose).
-* Serial, multi-threaded and distributed implementations of operations.
+* Sequential, multi-threaded and distributed implementations of operations.
 * Matrix decompositions.
 * Great performance.
 * Object-oriented API.
