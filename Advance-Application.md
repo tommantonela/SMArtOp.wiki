@@ -1,3 +1,11 @@
+This page covers the following topics:
+
+* [Feature Selection Application](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application#feature-selection-application)
+* [Dataset](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application#dataset)
+* [Coding Example](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application#coding-example)
+* [Complete Feature Selection Application Example](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application#complete-feature-selection-application-example)
+* [Experimental Results](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application#experimental-results) 
+
 ## Feature Selection Application
 
 One domain that requires the efficient computation of sparse-matrix operations is large-scale text analysis in social environments, in which high-dimensional data is frequent in the form of document-term matrices. Text learning is often susceptible to the problem known as the curse of dimensionality, which refers to the increasing computational complexity of problems as the data that needs to be accessed grows exponentially regarding the underlying space dimension. Furthermore, as the data dimensionality increases, the volume of the feature space increases rapidly, so that the available data becomes sparse. Feature selection aims at enhancing predictive models and speeding-up data mining algorithms by choosing a small subset of relevant features according to a certain evaluation criterion. 
@@ -54,7 +62,7 @@ Note that the presented example does not include neither the setting of the `Mat
 
 Code: The definition of the B matrix according to the CoPost hypothesis can be found in: [CoPost.java]().
 
-# Complete Feature Selection Application Example
+## Complete Feature Selection Application Example
 
 A complete implementation of the Feature Selection application can be found in the `test.featureSelection` package. Such implementation requires providing a `properties` file defining:
 	
