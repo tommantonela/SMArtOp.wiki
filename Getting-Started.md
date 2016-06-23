@@ -23,8 +23,9 @@ SMArtOp depends of two libraries:
 3. “Add External Jars…” and select the downloaded smartop.jar.
 
 Other alternative is downloading the project by means of the [.zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [.tar](https://github.com/tommantonela/SMArtOp/tarball/master) file. In those cases, the downloaded file comprises a full Eclipse project. To import such project:
-1. Go to File -> Import
+
+1. Go to File -> Import.
 2. From the dialog, select "Existing Projects into Workspace".
 3. Click the radio button next to Select archive file and click the Browse button on the following dialog.
-4. Find the archive file on your hard disk. Click Open to select it.
-5. If you have selected an archive file containing an entire Eclipse project, the project name will appear in the box below, already checked. Click Finish to perform the import. 
+4. Find the SMArtOp zip file and click "Open" to select it. If you have selected a file containing an entire Eclipse project, the project name will appear in the box below, already checked.
+5. Click "Finish" to perform the import.
