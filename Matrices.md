@@ -1,3 +1,15 @@
+This page covers the following topics:
+
+* [Supporting Types](https://github.com/tommantonela/SMArtOp/wiki/Matrices#supporting-types)
+* [Examples of Usage](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#examples-of-usage)
+  * [MatrixFactory](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#matrixfactory)
+  * [Available Constructors](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#available-constructors)
+    * [Manual Creation](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#manual-creation)
+    * [Cloning Other Matrix](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#cloning-other-matrix)
+    * [Loading Matrix from File](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#loading-matrix-from-file)
+  * [Saving Matrices](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#saving-matrices)
+
+
 ## Supporting Types
 
 The abstract class `Matrix` represents 2D matrices and provides the signature of all methods and several common implementations. Such class can be easily extended to support new Matrix representations. The following table presents the provided Matrix dense and sparse representations.
@@ -35,7 +47,7 @@ Three alternatives for creating matrices are provided.
 * Cloning an existing `Matrix`.
 * Loading a `Matrix` from a CSV file.
 
-### Manual Creation
+#### Manual Creation
 
 In this example, once the factory is set, the matrix A with 3 rows and 3 columns is created. Then, all values are set.
 Finally, the `Matrix` is printed.
@@ -64,7 +76,7 @@ Size: 3 x 3
 
 Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
-### Cloning Other Matrix
+#### Cloning Other Matrix
 
 In this case, the `createMatrix` method receives the `Matrix` instance to clone.
 
@@ -98,7 +110,7 @@ Size: 2 x 2
 
 Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
-### Loading Matrix from File
+#### Loading Matrix from File
 
 The software allows to load matrices from disk. The expected format is a CSV file in which the first line contains the number of rows and columns, and then, each remaining line represents a row of the `Matrix` to load. It is important to highlight that the file must contain a dense representation of the matrix. In this case, the `createMatrix` method receives the path of the file containing the `Matrix` to load.
 
