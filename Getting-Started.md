@@ -1,3 +1,16 @@
+# Page Content
+
+* [Environment](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#environment)
+* [Getting the Sources](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#getting-the-Sources)
+* [Dependencies](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#dependencies)
+* [Using SMArtOP in your Java Code](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#using-smartop-in-your-java-code)
+
+## Environment
+
+To use SMArtOp, you need Java 1.7 or superior, which can be downloaded from [here](http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html). If you have 64-bit operating system, then you should download and install the 64-bit version of Java.
+
+The software is also distributed as a Eclipse proyect. The project was developed in Eclipse Kepler. Nonetheless, any Eclipse version can be used. The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
+
 ## Getting the Sources
 
 Source code is hosted on Github.
