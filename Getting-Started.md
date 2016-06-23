@@ -1,4 +1,4 @@
-# Page Content
+This page covers the following topics:
 
 * [Environment](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#environment)
 * [Getting the Sources](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#getting-the-Sources)
