@@ -1,3 +1,13 @@
+This page covers the following topics:
+
+* [Supported Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#supported-operations)
+* [Supported Implementations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#supported-implementations)
+* [Examples of Usage](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#examples-of-usage)
+  * [Local Executions](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#local-executions)
+  * [Multi Threaded](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#multi-threaded)
+  * [Distributed Executions](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#distributed-executions)
+* [Operation Logging](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#operation-logging)
+
 ## Supported Operations
 
 The software supports the following operations between matrices:
