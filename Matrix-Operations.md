@@ -65,7 +65,7 @@ Matrix A:
 4,5,6
 7,8,9
 ```
-CSV for Matrix A: [matrixA.csv]()
+CSV for Matrix A: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.csv)
 
 Matrix B:
 ```
@@ -74,7 +74,7 @@ Matrix B:
 14,15,16
 17,18,19
 ```
-CSV for Matrix B: [matrixB.csv]()
+CSV for Matrix B: [matrixB.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixB.csv)
 
 ### Local Executions
 
