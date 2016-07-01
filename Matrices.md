@@ -78,7 +78,7 @@ Size: 3 x 3
 7.0 8.0 9.0 
 ```
 
-Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/smartop/src/test/matrixCreation/TestManualCreation.java)
+Code: [TestManualCreation.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/matrixCreation/TestManualCreation.java)
 
 #### Cloning Other Matrix
 
@@ -112,7 +112,7 @@ Size: 2 x 2
 4.0 5.0 
 ```
 
-Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/smartop/src/test/matrixCreation/TestCloningMatrix.java)
+Code: [TestCloningMatrix.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/matrixCreation/TestCloningMatrix.java)
 
 #### Loading Matrix from File
 
@@ -144,9 +144,9 @@ Size: 3 x 3
 7.0 8.0 9.0 
 ```
 
-CSV Example: [matrixA.csv](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/example-data/matrixA.csv)
+CSV Example: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.csv)
 
-Code: [TestLoadingMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/smartop/src/test/matrixCreation/TestLoadingMatrix.java)
+Code: [TestLoadingMatrix.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/matrixCreation/TestLoadingMatrix.java)
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
@@ -163,7 +163,7 @@ Matrix A = FactoryMatrixHolder.getFactory().createIdentity(3);
 A.saveToCSV("matrixA.csv");
 ```
 
-Code: [TestLoadingMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/smartop/src/test/matrixCreation/TestLoadingMatrix.java)
+Code: [TestLoadingMatrix.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/matrixCreation/TestLoadingMatrix.java)
 
 Additionally, `Matrix` objects can be serializated and deserializated directly through `java.io.ObjectOutputStream` and `java.io.ObjectInputStream` classes.
 
@@ -176,6 +176,8 @@ try {
 	e.printStackTrace();
 }
 ```
+
+Binary Matrix Example: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.bin)
 
 Another alternative is to also compress the `Matrix` as it is serialised:
 
@@ -193,6 +195,8 @@ try {
 	e.printStackTrace();
 }
 ```
+
+GZip Matrix Example: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.gzip)
 
 Finally, matrices can be deserialised as follows:
 
@@ -225,6 +229,6 @@ try {
 }
 ```
 
-Code: [TestSerialisation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/smartop/src/test/matrixCreation/TestSerialisation.java)
+Code: [TestSerialisation.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/matrixCreation/TestSerialisation.java)
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
