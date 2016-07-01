@@ -24,9 +24,13 @@ The abstract class `Matrix` represents 2D matrices and provides the signature of
 | `MatrixSparseTrovePar` | <sub>Representation similar to that of `MatrixSparseTrove` only that provides operations in a multi-threaded manner.</sub> | `FactoryMatrixTrovePar` |
 | `MatrixThreshold` | <sub>This matrix automatically changes it representation between `MatrixSparseHash` and `MatrixFloat` when its sparseness is lower or higher, respectively, than a threshold.</sub> | `FactoryMatrixThreshold` |
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
+
 ## Examples of Usage
 
 Each of presented examples can also be found in the `test` package.
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 ### MatrixFactory
 
@@ -40,12 +44,16 @@ FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
 Note that `FactoryMatrixSparseHash` can be replaced by any of the factories presented in the previous section.
 Then, the selected factory is accessed through the `getFactory` method of the class `FactoryMatrixHolder`.
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
+
 ### Available Constructors
 
 Three alternatives for creating matrices are provided.
 * Creating an empty matrix providing only its row and column size.
 * Cloning an existing `Matrix`.
 * Loading a `Matrix` from a CSV file.
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 #### Manual Creation
 
@@ -75,6 +83,8 @@ Size: 3 x 3
 ```
 
 Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 #### Cloning Other Matrix
 
@@ -110,6 +120,8 @@ Size: 2 x 2
 
 Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
+
 #### Loading Matrix from File
 
 The software allows to load matrices from disk. The expected format is a CSV file in which the first line contains the number of rows and columns, and then, each remaining line represents a row of the `Matrix` to load. It is important to highlight that the file must contain a dense representation of the matrix. In this case, the `createMatrix` method receives the path of the file containing the `Matrix` to load.
@@ -143,6 +155,8 @@ Size: 3 x 3
 CSV Example: [matrixA.csv](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
 
 Code: [TestLoadingMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 ### Saving Matrices
 
@@ -220,3 +234,5 @@ try {
 ```
 
 Code: [TestSerialisation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
