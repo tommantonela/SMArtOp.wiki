@@ -64,7 +64,7 @@ Matrix B = algebra.add(X, aux); //Addition-Subtraction III
 
 Note that the presented example does not include neither the setting of the `Matrix` type nor the `MatrixComputation` type.
 
-Code: The definition of the B matrix according to the CoPost hypothesis can be found in: [CoPost.java]().
+Code: The definition of the B matrix according to the CoPost hypothesis can be found in: [CoPost.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/featureSelection/CoPost.java).
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
 
@@ -87,10 +87,10 @@ A complete implementation of the Feature Selection application can be found in t
 * _epsilon_ = threshold for convergence
 * _K_ = number or percentage of features to select
 
-An example of a properties file can be found in: [properties-file.properties]().
+An example of a properties file can be found in: [properties-file.properties](https://github.com/tommantonela/SMArtOp/blob/master/example-data/properties-file.properties).
 The path to the properties file is the unique parameter that the execution of the full example requires.
 
-Code: The complete implementation of the Feature Selection Technique can be found in: [FeatureSelection.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java).
+Code: The complete implementation of the Feature Selection Technique can be found in: [TangSelection.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/featureSelection/TangSelection.java).
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
 
