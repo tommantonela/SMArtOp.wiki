@@ -1,5 +1,5 @@
 [[https://github.com/tommantonela/SMArtOp/raw/gh-pages/images/package.png]]
-[Click](https://github.com/tommantonela/SMArtOp/raw/gh-pages/images/sprite_download.png) to see the image in full size.
+[Click](https://github.com/tommantonela/SMArtOp/raw/gh-pages/images/package.png) to see the image in full size.
 
 As the figure shows, _SMArtOp_ has been designed to address three mayor flexibility concerns: matrix representation, operation implementation, and operation distribution. 
 
