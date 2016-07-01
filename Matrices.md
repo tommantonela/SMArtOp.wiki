@@ -30,8 +30,6 @@ The abstract class `Matrix` represents 2D matrices and provides the signature of
 
 Each of presented examples can also be found in the `test` package.
 
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
-
 ### MatrixFactory
 
 Matrices are created through a Factory. Factories provide an interface for creating families of related or dependent objects without specifying their concrete classes. 
@@ -52,8 +50,6 @@ Three alternatives for creating matrices are provided.
 * Creating an empty matrix providing only its row and column size.
 * Cloning an existing `Matrix`.
 * Loading a `Matrix` from a CSV file.
-
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 #### Manual Creation
 
@@ -83,8 +79,6 @@ Size: 3 x 3
 ```
 
 Code: [TestManualCreation.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
-
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 #### Cloning Other Matrix
 
@@ -119,8 +113,6 @@ Size: 2 x 2
 ```
 
 Code: [TestCloningMatrix.java](https://raw.githubusercontent.com/tommantonela/SMArtOp/master/src/test/operation/TestMultiplication.java)
-
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 
 #### Loading Matrix from File
 
