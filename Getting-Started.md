@@ -11,6 +11,8 @@ To use SMArtOp, you need Java 1.7 or superior, which can be downloaded from [her
 
 The software is also distributed as a Eclipse proyect. The project was developed in Eclipse Kepler. Nonetheless, any Eclipse version can be used. The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
+
 ## Getting the Sources
 
 Source code is hosted on Github.
@@ -22,12 +24,16 @@ Finally, you can clone the project with Git by running:
 
 `$ git clone https://github.com/tommantonela/SMArtOp.git`
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
+
 ## Dependencies
 
 SMArtOp depends of two libraries:
 
 * The [Trove library](http://trove.starlight-systems.com/) is licensed under the Lesser GNU Public License.
 * The [JPPF library](http://www.jppf.org/) is licensed under the Apache License V2.0.
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
 ## Using SMArtOP in your Java Code
 
@@ -42,3 +48,5 @@ Other alternative is downloading the project by means of the [.zip](https://gith
 3. Click the radio button next to Select archive file and click the Browse button on the following dialog.
 4. Find the SMArtOp zip file and click "Open" to select it. If you have selected a file containing an entire Eclipse project, the project name will appear in the box below, already checked.
 5. Click "Finish" to perform the import.
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
