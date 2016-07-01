@@ -34,6 +34,8 @@ Cholesky Decomposition | `fastCholesky() : Matrix`
 
 Finally, the software also provides means for solving linear equation systems through the `MatrixComputation` interface or throught the `Matrix` itself to leverage on the internal structure of such matrix. Note that generic algorithms for computing the decompositions are also provided in one implementation of the `MatrixComputation` interface.
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
+
 ## Supported Implementations
 
 * Sequential. Operations are implemented by `MatrixComputationFD` and `MatrixComputationSparse`. In the first case, operations are implemented disregarding the representation chosen for the matrix. As a result, the same algorithm is used for both dense and sparse matrix representations. On the contrary, `MatrixComputationSparse` leverages on the internal representation of matrices to for improving the efficiency of operations. `MatrixComputationFD` also provides generic algorithms for decomposing matrices and solving linear systems.
@@ -47,6 +49,8 @@ Finally, the software also provides means for solving linear equation systems th
 
 
 It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. For the other operations, considering their programming complexity, only Sequential and Multi-threaded implementations are provided.
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
 
 ## Examples of Usage
 
@@ -247,6 +251,8 @@ Size: 3 x 3
 
 Code: [TestMultiplicationDistributed.java]()
 
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
+
 ## Operation Logging
 
 The software allows to log every performed operation by means of an instance of the Java `Logger` class located in the `Configuration` class. By default, the logger is set to logged everything. The logger can be disable by setting:
@@ -282,3 +288,5 @@ INFO: opName: multiply-serial; matrixType: class matrix.factory.FactoryMatrixSpa
 Jun 18, 2016 4:35:54 PM matrix.matrixComp.MatrixComputationFD multiply
 INFO: opName: multiply-serial; time: 63; policy null; Result dimensions: 3x3; Result sparsity: 0.0; Sat Jun 18 16:35:54 ART 2016
 ```
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
