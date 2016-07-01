@@ -1,4 +1,4 @@
-![](../tree/gh-pages/images/package.png)
+[[https://github.com/tommantonela/SMArtOp/raw/gh-pages/images/package.png]]
 
 As the figure shows, _SMArtOp_ has been designed to address three mayor flexibility concerns: matrix representation, operation implementation, and operation distribution. 
 
