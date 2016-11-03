@@ -98,7 +98,7 @@ Code: The complete implementation of the Feature Selection Technique can be foun
 
 A more comprehensive description of the evaluation of the software considering the proposed Feature Selection application and the obtained results can be found at:
 
-* A. Tommasel, D. Godoy, A. Zunino, and C. Mateos. [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://link.springer.com/article/10.1007/s10115-016-0981-5).  Knowledge and Information Systems, 1-39. 2016
+* A. Tommasel, D. Godoy, A. Zunino, and C. Mateos. [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://dx.doi.org/10.1007/s10115-016-0981-5).  Knowledge and Information Systems, 1-39. 2016
 
 * A. Tommasel, C. Mateos, D. Godoy, and A. Zunino. [Sparse-matrix arithmetic operations in computer clusters: A text feature selection application](http://dx.doi.org/10.1109/ARGENCON.2014.6868535). In Proceedings of the 2nd IEEE ARGENCON, pages 458–463, June 2014. 
 
