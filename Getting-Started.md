@@ -8,9 +8,7 @@ This page covers the following topics:
 
 ## Environment
 
-To use SMArtOp, you need Java 1.7 or superior, which can be downloaded from [here](http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html). If you have 64-bit operating system, then you should download and install the 64-bit version of Java.
-
-The software is also distributed as a Eclipse proyect. The project was developed in Eclipse Kepler. Nonetheless, any Eclipse version can be used. The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
+To use _SMArtOp_, you need Java 1.7 or superior, which can be downloaded from [here](http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html). If you have 64-bit operating system, then you should download and install the 64-bit version of Java.
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
@@ -36,13 +34,25 @@ SMArtOp depends of two libraries:
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
-## Using SMArtOP in your Java Code
+## Using _SMArtOp_ in your Java Code
 
-1. Make sure you’ve downloaded [SMArtOp](https://github.com/tommantonela/SMArtOp).
+There are multiple alternatives to integrate _SMArtOp_ in your Java application.
+
+### 1. Adding the Jar to a new project
+
+1. Make sure you’ve downloaded [_SMArtOp_](https://github.com/tommantonela/SMArtOp).
 2. Create a new project in Eclipse. Find Java Build Path -> Libraries either during project creation or afterwards under “Package Explorer” -> RClick project -> Properties.
 3. “Add External Jars…” and select the downloaded smartop.jar.
 
-Other alternative is downloading the project by means of the [.zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [.tar](https://github.com/tommantonela/SMArtOp/tarball/master) file. In those cases, the downloaded file comprises a full Eclipse project. To import such project:
+### 2. Using Maven
+
+[UNDER CONSTRUCTION]
+
+### 3. Importing the source as an Eclipse project
+
+The software is also distributed as a Eclipse proyect. The project was developed in Eclipse Kepler. Nonetheless, any Eclipse version can be used. The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
+
+The project can be downloaded by means of the [.zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [.tar](https://github.com/tommantonela/SMArtOp/tarball/master) file. In those cases, the downloaded file comprises a full Eclipse project. To import such project:
 
 1. Go to File -> Import.
 2. From the dialog, select "Existing Projects into Workspace".
