@@ -4,6 +4,7 @@ This page covers the following topics:
 * [Getting the Sources](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#getting-the-Sources)
 * [Dependencies](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#dependencies)
 * [Using SMArtOP in your Java Code](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#using-smartop-in-your-java-code)
+* ["Hello Matrices!"]()
 
 ## Environment
 
@@ -48,5 +49,13 @@ Other alternative is downloading the project by means of the [.zip](https://gith
 3. Click the radio button next to Select archive file and click the Browse button on the following dialog.
 4. Find the SMArtOp zip file and click "Open" to select it. If you have selected a file containing an entire Eclipse project, the project name will appear in the box below, already checked.
 5. Click "Finish" to perform the import.
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
+
+## "Hello Matrices!"
+
+Once everything is set up, it's time to start coding!
+
+You have now coded your first _SMArtOp_ application! You can continue coding by checking the supported [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices) and [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations).
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
