@@ -3,5 +3,5 @@
 * [Getting Started](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 * [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 * [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
-* [Advanced Application](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
+* [Advanced Application](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
 * [Comparison with other Software Libraries](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
