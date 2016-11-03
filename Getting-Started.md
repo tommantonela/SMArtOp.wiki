@@ -56,6 +56,8 @@ Other alternative is downloading the project by means of the [.zip](https://gith
 
 Once everything is set up, it's time to start coding!
 
-You have now coded your first _SMArtOp_ application! You can continue coding by checking the supported [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices) and [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations).
+
+
+You have now coded your first _SMArtOp_ application! You can continue coding by checking the supported [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices) and [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations), or even checking out a [feature selection application](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application) which leveraged on _SMArtOp_!
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
