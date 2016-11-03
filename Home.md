@@ -1,6 +1,6 @@
-# SMArtOp: Sparse Matrix library for ARiThmetic Operations
+# _SMArtOp_: Sparse Matrix library for ARiThmetic Operations
 
-Welcome to the SMArtOp wiki! SMArtOp is a Java library for dividing the processing of large-scale sparse-matrix arithmetic operations on distributed environments.The software is designed for dividing and balancing the processing of large-scale sparse-matrix arithmetic operations into simpler and independent tasks to be executed in a distributed environment.
+Welcome to the SMArtOp wiki! _SMArtOp_ is a Java library for dividing the processing of large-scale sparse-matrix arithmetic operations on distributed environments.The software is designed for dividing and balancing the processing of large-scale sparse-matrix arithmetic operations into simpler and independent tasks to be executed in a distributed environment.
 
 ## Features
 
@@ -24,4 +24,4 @@ Also, this wiki provides some pages to get started (see also the list on the rig
 
 ## License
 
-SMArtOp is licenced under the Apache License V2.0. Copyright 2016 - ISISTAN - UNICEN - CONICET
+_SMArtOp_ is licenced under the Apache License V2.0. Copyright 2016 - ISISTAN - UNICEN - CONICET
