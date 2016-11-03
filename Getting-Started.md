@@ -99,7 +99,7 @@ Then, we can simply operate. Note that performing an operation between two matri
 Matrix C = algebraFD.multiply(A,B);
 ```
 
-### Putting everything together
+#### Putting everything together
 
 Complete example:
 
