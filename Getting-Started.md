@@ -105,11 +105,15 @@ Complete example:
 
 ```java
 
-FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash()); //setting the Factory class
-Matrix A = FactoryMatrixHolder.getFactory().createMatrix(2, 2); //creating two matrices
+//setting the Factory class
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash()); 
+
+//creating two matrices
+Matrix A = FactoryMatrixHolder.getFactory().createMatrix(2, 2); 
 Matrix B = FactoryMatrixHolder.getFactory().createMatrix(2, 2);
 
-A.setValue(0, 0, 1); //setting values
+//setting values
+A.setValue(0, 0, 1); 
 A.setValue(0, 1, 2);
 A.setValue(1, 0, 4);
 A.setValue(1, 1, 5);
