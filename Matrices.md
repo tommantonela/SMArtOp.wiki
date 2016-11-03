@@ -1,6 +1,6 @@
 This page covers the following topics:
 
-* [Supporting Types](https://github.com/tommantonela/SMArtOp/wiki/Matrices#supporting-types)
+* [Supported Types](https://github.com/tommantonela/SMArtOp/wiki/Matrices#supported-types)
 * [Examples of Usage](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#examples-of-usage)
   * [MatrixFactory](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#matrixfactory)
   * [Available Constructors](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#available-constructors)
@@ -10,7 +10,7 @@ This page covers the following topics:
   * [Saving Matrices](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started#saving-matrices)
 
 
-## Supporting Types
+## Supported Types
 
 The abstract class `Matrix` represents 2D matrices and provides the signature of all methods and several common implementations. Such class can be easily extended to support new Matrix representations. The following table presents the provided Matrix dense and sparse representations.
 
