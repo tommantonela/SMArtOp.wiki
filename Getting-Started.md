@@ -119,7 +119,8 @@ B.setValue(0, 1, 12);
 B.setValue(1, 0, 14);
 B.setValue(1, 1, 15);
 
-MatrixComputation algebraFD = new MatrixComputationFD(); //defining how operations are performed
+//defining how operations are performed
+MatrixComputation algebraFD = new MatrixComputationFD(); 
 
 Matrix C = algebraFD.multiply(A,B); //operating
 
