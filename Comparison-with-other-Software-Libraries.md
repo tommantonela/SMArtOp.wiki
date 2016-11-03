@@ -6,17 +6,17 @@ The performance of SMArtOp was compared to that of eight software libraries writ
 
 Library | Data Type | Matrix Type | Available Operations | Execution Type
 | --- | --- | --- | --- | --- |
-[PCOLT](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | Double float long integer | Dense Sparse | Multi-threaded | 
-[JAMPACK](ftp://math.nist.gov/pub/Jampack/Jampack/AboutJampack.html) | Double |  |  |  | 
-[la4j](http://la4j.org/) | Double |  | Dense Sparse |  | 
-[COLT](https://acs.lbl.gov/ACSSoftware/colt/api/) | Double |  | Dense Sparse |  | 
-[oj! Algorithms](http://ojalgo.org) |  |  |  |  | 
-[JAMA](http://math.nist.gov/javanumerics/jama/) | Double |  |  |  | 
-[JBLAS](http://mikiobraun.github.io/jblas/) |  |  |  |  | 
-[Apache Common Maths](http://commons.apache.org/proper/commons-math/) | Double |  | Dense Sparse |  | 
-[UJMP](https://ujmp.org/) |  |  | Dense Sparse |  | 
-[ND4j](http://nd4j.org/) |  |  |  |  | 
-[Cusp](https://developer.nvidia.com/cusp) |  |  |  |  | 
+[PCOLT](https://sites.google.com/site/piotrwendykier/software/parallelcolt) | Double float long integer | Dense Sparse |  All original COLT capabilities. Additional solvers and pre-conditioners. | Multi-threaded
+[JAMPACK](ftp://math.nist.gov/pub/Jampack/Jampack/AboutJampack.html) | Double | Dense | Standard matrix operations adapted for complex matrices. Matrix decompositions. | Sequential 
+[la4j](http://la4j.org/) | Double | Dense Sparse | Standard matrix operations. Matrix decompositions. Linear system solvings. | Sequential 
+[COLT](https://acs.lbl.gov/ACSSoftware/colt/api/) | Double | Dense Sparse | Standard matrix operations. Matrix decompositions. Basic and advanced mathematics. Basic and advanced statistics. | Sequential 
+[oj! Algorithms](http://ojalgo.org) | Number BigDecimal | Dense | Standard matrix operations. Matrix decompositions. Finantial and statistics tools. | Multi-threaded
+[JAMA](http://math.nist.gov/javanumerics/jama/) | Double | Dense | Standard matrix operations. Matrix decompositions. | Sequential
+[JBLAS](http://mikiobraun.github.io/jblas/) | Double Float | Dense | Standard matrix operations. Matrix decompositions. Element-wise logical operations. |  Sequential
+[Apache Common Maths](http://commons.apache.org/proper/commons-math/) | Double | Dense Sparse |  |  Sequential
+[UJMP](https://ujmp.org/) | BigDecimal Boolean Byte Double Float Int Long Object Short String | Dense Sparse |  | Sequential
+[ND4j](http://nd4j.org/) | Float | Dense |  | CPU depends on the underlying BLAS library. GPU parallel.
+[Cusp](https://developer.nvidia.com/cusp) | Double Float | Dense Sparse |  | GPU parallel.
 
 A more comprehensive description of the libraries can be found in [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://link.springer.com/article/10.1007/s10115-016-0981-5).
 
