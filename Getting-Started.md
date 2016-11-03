@@ -56,7 +56,7 @@ Other alternative is downloading the project by means of the [.zip](https://gith
 
 Once everything is set up, it's time to start coding!
 
-To start operating with _SMArtOp_ we need to define a [Matrix representation](https://github.com/tommantonela/SMArtOp/wiki/Matrices#supported-types), which has to be done by means of a [Factory class](https://github.com/tommantonela/SMArtOp/wiki/Matrices#matrixfactory). Additionally, we need to define how operations and going to be performed (i.e. [sequentially](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#sequential), [multi-threaded](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#multi-threaded) or [distributed](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#distributed-executions). 
+To start operating with _SMArtOp_ we need to define a [Matrix representation](https://github.com/tommantonela/SMArtOp/wiki/Matrices#supported-types), which has to be done by means of a [Factory class](https://github.com/tommantonela/SMArtOp/wiki/Matrices#matrixfactory). Additionally, we need to define how operations and going to be performed (i.e. [sequentially](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#sequential), [multi-threaded](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#multi-threaded) or [distributed](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#distributed-executions)). 
 
 In this example, we are going to use a simple representation in which matrices are stored in the form of a Java HashMap, and operations are sequentially performed. Let's start!
 
