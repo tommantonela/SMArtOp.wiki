@@ -13,12 +13,14 @@ Library | Data Type | Matrix Type | Available Operations | Execution Type
 [oj! Algorithms](http://ojalgo.org) | Number BigDecimal | Dense | Standard matrix operations. Matrix decompositions. Finantial and statistics tools. | Multi-threaded
 [JAMA](http://math.nist.gov/javanumerics/jama/) | Double | Dense | Standard matrix operations. Matrix decompositions. | Sequential
 [JBLAS](http://mikiobraun.github.io/jblas/) | Double Float | Dense | Standard matrix operations. Matrix decompositions. Element-wise logical operations. |  Sequential
-[Apache Common Maths](http://commons.apache.org/proper/commons-math/) | Double | Dense Sparse |  |  Sequential
-[UJMP](https://ujmp.org/) | BigDecimal Boolean Byte Double Float Int Long Object Short String | Dense Sparse |  | Sequential
-[ND4j](http://nd4j.org/) | Float | Dense |  | CPU depends on the underlying BLAS library. GPU parallel.
-[Cusp](https://developer.nvidia.com/cusp) | Double Float | Dense Sparse |  | GPU parallel.
+[Apache Common Maths](http://commons.apache.org/proper/commons-math/) | Double | Dense Sparse | Standard matrix operations. Matrix decompositions. Linear system solvings. |  Sequential
+[UJMP](https://ujmp.org/) | BigDecimal Boolean Byte Double Float Int Long Object Short String | Dense Sparse | Standard matrix operations. Matrix decompositions. Linear system solvings. | Sequential
+[ND4j](http://nd4j.org/) | Float | Dense | Linear algebra and signal processing functions. | CPU depends on the underlying BLAS library. GPU parallel.
+[Cusp](https://developer.nvidia.com/cusp) | Double Float | Dense Sparse | Standard matrix operations. Matrix decompositions. Linear system solvings. Maximal independent set graph. Polynomial relaxation. Preconditioners. | GPU parallel.
 
 A more comprehensive description of the libraries can be found in [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://link.springer.com/article/10.1007/s10115-016-0981-5).
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
 
 ## Experimental Data
 
@@ -36,3 +38,7 @@ Addition-Subtraction III | ![ASII](http://mathurl.com/jukt5ee.png) | 8,546 x 8,5
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
 
 ## Experimental Results
+
+
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
