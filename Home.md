@@ -21,6 +21,7 @@ Also, this wiki provides some pages to get started (see also the list on the rig
 * [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices): Provides a description of the supported matrix implementations and examples on how to create and use matrices.
 * [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations): Provides a description of the supported operations and their available implementations.
 * [Advance Application](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application): Provides a more advance application of the SMArtOp software in the context of a high-dimensional feature selection application.
+* [Comparison with other Software Libraries](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries): Presents the results of experimentally comparing _SMArtOp_'s performance against commonly-used linear algebra software libraries.
 
 ## License
 
