@@ -144,8 +144,8 @@ The software provides support for implementing any middleware for distributing t
 
 More detailed documentation and examples of usage can be found in the [API Documentation](http://tommantonela.github.io/SMArtOp/doc/).
 
-Additionally, an implementation for supporting the [JPPF Middleware](http://jppf.org/) V3 is provided. Suplementary code supporting V5 can be found [here](https://www.dropbox.com/sh/ooxmzzhy67kzwpi/AACTcF5CDmNKemPu-cgCW0noa?dl=0).
-For using this implementations, a JPPF grid needs to started, as follows.
+Additionally, an implementation for supporting the [JPPF Middleware](http://jppf.org/) V5 is provided. 
+For using this distributed implementation, a JPPF grid needs to started, as follows.
 
 * _Step 1._ Go to the JPPF-XX-driver folder and open a command prompt or shell console. Run "startDriver.bat" on Windows or “./startDriver.sh.” on Linux/Unix. The console output will be:
 ```
