@@ -17,7 +17,7 @@ To use _SMArtOp_, you need Java 1.7 or superior, which can be downloaded from [h
 Source code is hosted on Github.
 You can download this project in either [zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [tar](https://github.com/tommantonela/SMArtOp/tarball/master) formats.
 
-In addition, you can download the [jar](https://github.com/tommantonela/SMArtOp/blob/master/smartop.jar) file of the project, which includes all dependencies.
+Also, you can download the [jar](https://github.com/tommantonela/SMArtOp/blob/master/smartop.jar) file of the proyect, which includes all dependencies.
 
 Finally, you can clone the project with Git by running:
 
@@ -40,25 +40,34 @@ There are multiple alternatives to integrate _SMArtOp_ in your Java application.
 
 ### 1. Adding the Jar to a new project
 
-1. Make sure you have downloaded [_SMArtOp_](https://github.com/tommantonela/SMArtOp).
+1. Make sure you’ve downloaded [_SMArtOp_](https://github.com/tommantonela/SMArtOp).
 2. Create a new project in Eclipse. Find Java Build Path -> Libraries either during project creation or afterwards under “Package Explorer” -> RClick project -> Properties.
-3. “Add External Jars…” and select the downloaded _SMArtOp_ jar.
+3. “Add External Jars…” and select the downloaded smartop.jar.
 
-### 2. Using Maven
+### 2. Building From Source with Maven
 
-[UNDER CONSTRUCTION]
+The project can be downloaded by means of the [.zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [.tar](https://github.com/tommantonela/SMArtOp/tarball/master) file. In those cases, the downloaded file comprises a the sources and a POM file. In case you do not have Maven, [downloading](http://maven.apache.org/download.cgi) and [installing](http://maven.apache.org/install.html) instructions can be found on the [Maven webpage](http://maven.apache.org/).
 
-### 3. Importing the source as an Eclipse project
+The project has to be build with goal: package, which creates both a jar and an uber-jar in the project folder.
 
-The software is also distributed as an Eclipse project. The project was developed in Eclipse Kepler. Nonetheless, any Eclipse version can be used. The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
+The project can be build from the command line by executing in the folder containing the POM file.
 
-The project can be downloaded by means of the [.zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [.tar](https://github.com/tommantonela/SMArtOp/tarball/master) file. In those cases, the downloaded file comprises a full Eclipse project. To import such project:
+```
+mvn package
+```
+
+Alternatively, the project can be imported as a Maven project in an IDE.
+
+Example in Eclipse.
 
 1. Go to File -> Import.
-2. From the dialog, select "Existing Projects into Workspace".
+2. From the dialog, select "Existing Maven Projects into Workspace".
 3. Click the radio button next to Select archive file and click the Browse button on the following dialog.
-4. Find the _SMArtOp_ zip file and click "Open" to select it. If you have selected a file containing an entire Eclipse project, the project name will appear in the box below, already checked.
+4. Find the SMArtOp zip file and click "Open" to select it.
 5. Click "Finish" to perform the import.
+6. To build. RClick -> Run As -> Maven Build -> goal: package.
+
+The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
@@ -68,7 +77,7 @@ Once everything is set up, it's time to start coding!
 
 To start operating with _SMArtOp_ we need to define a [Matrix representation](https://github.com/tommantonela/SMArtOp/wiki/Matrices#supported-types), which has to be done by means of a [Factory class](https://github.com/tommantonela/SMArtOp/wiki/Matrices#matrixfactory). Additionally, we need to define how operations and going to be performed (i.e. [sequentially](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#sequential), [multi-threaded](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#multi-threaded) or [distributed](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations#distributed-executions)). 
 
-In this example, we are going to use a simple representation in which matrices are stored in the form of a Java ``HashMap``, and operations are sequentially performed. Let's start!
+In this example, we are going to use a simple representation in which matrices are stored in the form of a Java HashMap, and operations are sequentially performed. Let's start!
 
 #### Matrix Declaration
 
@@ -103,7 +112,7 @@ First, we define the how to perform the operations:
 MatrixComputation algebraFD = new MatrixComputationFD();
 ```
 
-Then, we can simply operate. Note that performing an operation between two matrices does not change any of the operands, instead it results a new Matrix instance.
+Then, we can simply operate. Note that performing an operation between two matrices, does not change any of the operands, instead it results a new Matrix instance.
 
 ```java
 Matrix C = algebraFD.multiply(A,B);
