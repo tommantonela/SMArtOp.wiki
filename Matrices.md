@@ -16,7 +16,7 @@ The abstract class `Matrix` represents 2D matrices and provides the signature of
 
 | Name| Description | Associated Factory |
 | --- | --- | --- |
-| `MatrixFloat` | <sub>Provides a dense Implementation of a `float Matrix`. It is assumed to be fully completed.</sub>| `FactoryMatrixDefault` | 
+| `MatrixFloat` | <sub>Provides a dense Implementation of a `float Matrix`. </sub>| `FactoryMatrixDefault` | 
 | `MatrixSparse` | <sub>Provides implementation of a sparse 2d matrix. Its non-zero elements are store in a Map associated with a Terna as key. Although this implementation is space efficient, it adds complexities to several matrix operations.</sub> | `FactoryMatrixSparse` |
 | `MatrixSparseHash` | <sub>Provides implementation of a sparse 2d matrix. It is elements are store in a `Map<Integer,Map<Integer, Float>>`. The first map represents the rows, while the second contains the non-zero values columns for that row. All maps are instantiated using `HashMap`.</sub> | `FactoryMatrixSparseHash` |
 | `MatrixSparseHashPar`. | <sub>Representation similar to that of `MatrixSparseHash` only that provides operations in a multi-threaded manner.</sub> | `FactoryMatrixSparseHashPar` |
@@ -116,9 +116,9 @@ Code: [TestCloningMatrix.java](https://github.com/tommantonela/SMArtOp/blob/mast
 
 #### Loading Matrix from File
 
-The software allows to load matrices from disk. The expected format is a CSV file in which the first line contains the number of rows and columns, and then, each remaining line represents a row of the `Matrix` to load. It is important to highlight that the file must contain a dense representation of the matrix. In this case, the `createMatrix` method receives the path of the file containing the `Matrix` to load.
+The software allows loading matrices from disk. The expected format is a CSV file in which the first line contains the number of rows and columns, and then, each remaining line represents a row of the `Matrix` to load. It is important to highlight that the file must contain a dense representation of the matrix. In this case, the `createMatrix` method receives the path of the file containing the `Matrix` to load.
 
-For example, let's consider the following file: matrixA.csv
+For example, consider the following file: matrixA.csv
 
 ```java
 3,3
@@ -152,7 +152,7 @@ Code: [TestLoadingMatrix.java](https://github.com/tommantonela/SMArtOp/blob/mast
 
 ### Saving Matrices
 
-Matrices can be saved in the same CSV format as they can be loaded.
+Matrices can be saved in the same CSV format in which they can be loaded.
 
 ```java
 //setting of the matrix holder
@@ -163,9 +163,40 @@ Matrix A = FactoryMatrixHolder.getFactory().createIdentity(3);
 A.saveToCSV("matrixA.csv");
 ```
 
+In addition, an sparse CSV format is provided. In this case, the file only stores the non-zero elements, along with their coordinates. The first line in the file comprises `row_number,column_number,non-zero_number`. Then, each following row encompasses `row_coordinate,column_coordinate,value`. For example, the following `Matrix`:
+
+```
+1.0 2.0 0.0 
+4.0 0.0 6.0 
+0.0 0.0 9.0 
+```
+
+will be represented as:
+
+```
+3, 3, 5
+0, 0, 1.0
+0, 1, 2.0
+1, 0, 4.0
+1, 2, 6.0
+2, 2, 9.0
+```
+
+The following code-snippet accomplishes the task:
+
+```java
+//setting of the matrix holder
+FactoryMatrixHolder.setFactory(new FactoryMatrixSparseHash());
+//Creating an identity Matrix of size 3
+Matrix A = FactoryMatrixHolder.getFactory().createIdentity(3);
+//Saving the Matrix to disk
+A.saveToSparseCSV("matrixA.csv");
+```
+
 Code: [TestLoadingMatrix.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/matrixCreation/TestLoadingMatrix.java)
 
-Additionally, `Matrix` objects can be serializated and deserializated directly through `java.io.ObjectOutputStream` and `java.io.ObjectInputStream` classes.
+
+Additionally, `Matrix` objects can be serialised and deserialised directly through `java.io.ObjectOutputStream` and `java.io.ObjectInputStream` classes.
 
 ```java
 try {
@@ -179,7 +210,7 @@ try {
 
 Binary Matrix Example: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.bin)
 
-Another alternative is to also compress the `Matrix` as it is serialised:
+Another alternative is compressing the `Matrix` as it is serialised:
 
 ```java
 try {
