@@ -53,10 +53,10 @@ The project has to be build with goal: package, which creates both a jar and an 
 The project can be build from the command line by executing in the folder containing the POM file.
 
 ```
-mvn package
+$ mvn package
 ```
 
-Alternatively, the project can be imported as a Maven project in an IDE.
+Alternatively, the project can be imported as a Maven project in your IDE of preference.
 
 Example in Eclipse.
 
