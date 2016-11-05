@@ -173,13 +173,13 @@ In addition, an sparse CSV format is provided. In this case, the file only store
 
 will be represented as:
 
-```
-3, 3, 5
-0, 0, 1.0
-0, 1, 2.0
-1, 0, 4.0
-1, 2, 6.0
-2, 2, 9.0
+```java
+3,3,5
+0,0,1.0
+0,1,2.0
+1,0,4.0
+1,2,6.0
+2,2,9.0
 ```
 
 The following code-snippet accomplishes the task:
