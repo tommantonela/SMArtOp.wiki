@@ -40,15 +40,15 @@ Finally, the software also provides means for solving linear equation systems th
 
 * Sequential. Operations are implemented by `MatrixComputationFD` and `MatrixComputationSparse`. In the first case, operations are implemented disregarding the representation chosen for the matrix. As a result, the same algorithm is used for both dense and sparse matrix representations. On the contrary, `MatrixComputationSparse` leverages on the internal representation of matrices to for improving the efficiency of operations. `MatrixComputationFD` also provides generic algorithms for decomposing matrices and solving linear systems.
 
-* Multi-threaded. Operations are implemented by `MatrixComputationSparsePar`. Provides multi-threaded implementations of operations. For fully leveraging on this operations, it has to be used in combination with the `MatrixSparseHashPar` and `MatrixSparseTrovePar` matrix representations.
+* Multi-threaded. `MatrixComputationSparsePar` provides multi-threaded implementations of operations. For fully leveraging on these operations, it has to be used in combination with the `MatrixSparseHashPar` and `MatrixSparseTrovePar` matrix representations.
 
 * Distributed. Operations are implemented by `MatrixComputationSparseDistributed`. Then, `MatrixComputationSparseDistributedDynamic` and `MatrixComputationSparseDistributedDynamicSorted` offer additional alternatives for choosing how to distribute the tasks to be executed. Particularly, they propose different alternatives to balance work-load of each parallel task.
-   * `MatrixComputationSparseDistributed`. Creates tasks by assigning an equal number of rows to each tasks, regardless of the number of invidual element-to-element they have to perform. 
+   * `MatrixComputationSparseDistributed`. Creates tasks by assigning an equal number of rows to each tasks, regardless of the number of individual element-to-element they have to perform. 
    * `MatrixComputationSparseDistributedDynamic`. Creates tasks by assigning the same fixed number of non-zero elements to operate with, regardless the number of rows involved.
    * `MatrixComputationSparseDistributedDynamicSorted`. Similar to the previous alternative, but sorts the rows in ascending order according to their number of non-zero elements.
 
 
-It is important to highlight that the distributed implementation is only available for the Addition, Subtraction and Multiplication and Laplacian operations. For the other operations, considering their programming complexity, only Sequential and Multi-threaded implementations are provided.
+It is important to highlight that the distributed implementation is only available for the Addition, Subtraction, Multiplication and Laplacian operations. For the other operations, considering their programming complexity, only Sequential and Multi-threaded implementations are provided.
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
 
@@ -56,10 +56,10 @@ It is important to highlight that the distributed implementation is only availab
 
 The following Sections exemplify how to perform arithmetic operations (particularly, a matrix multiplication) between matrices according to each of the provided implementations. Note that the usage of the other supported operations is analogous to the multiplication of matrices.
 
-In all illusttated examples, matrices A and B are defined as:
+In all illustrated examples, matrices A and B are defined as:
 
 Matrix A:
-```
+```java
 3,3
 1,2,3
 4,5,6
@@ -68,7 +68,7 @@ Matrix A:
 CSV for Matrix A: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.csv)
 
 Matrix B:
-```
+```java
 3,3
 11,12,13
 14,15,16
@@ -91,7 +91,7 @@ System.out.println(C);
 ```
 
 Console Output: 
-```java
+```
 Size: 3 x 3
 90.0 96.0 102.0 
 216.0 231.0 246.0 
@@ -102,7 +102,7 @@ Code: [TestMultiplicationSerial.java](https://github.com/tommantonela/SMArtOp/bl
 
 #### Multi-threaded
 
-The multi-threaded execution requires the definition of the multiplier for defining the number of threads to create. Such number is setted by:
+The multi-threaded execution requires the definition of the multiplier for defining the number of threads to create. Such number is settics by:
 
 ```java
 Configuration.MAX_THREADS = _number;
@@ -125,7 +125,7 @@ Matrix C = algebraSP.multiply(A,B);
 ```
 
 Console Output: 
-```java
+```
 Size: 3 x 3
 90.0 96.0 102.0 
 216.0 231.0 246.0 
@@ -173,15 +173,15 @@ Reconnected to the node server
 Node successfully initialized
 ```
 
-Together, this node and the server constitute the smallest JPPF grid that can be deployed. Tipically, one client will be started for each computer in the grid cluster. A more detailed explanation can be found [here](http://jppf.org/doc/5.1/index.php?title=A_first_taste_of_JPPF#Running_the_application).
+Together, this node and the server constitute the smallest JPPF grid that can be deployed. Typically, one client will be started for each computer in the grid cluster. A more detailed explanation can be found [here](http://jppf.org/doc/5.1/index.php?title=A_first_taste_of_JPPF#Running_the_application).
 
 After the server and at least one node are deployed, the distributed implementation of operations can be run. A few settings need to be defined:
 
-* Policy. Defines the strategy for distributing the parallel tasks. It can initialised as `new TaskSplitPolicyStatic()`, `new TaskSplitPolicyMode()`, `new TaskSplitPolicyRowSparseness()` or `new TaskSplitPolicyST()`. The semantics of each strategy can de found in [Sparse-matrix arithmetic operations in computer clusters: A text feature selection application](http://dx.doi.org/10.1109/ARGENCON.2014.6868535). By default, it is set to `TaskSplitPolicyStatic`.
+* Policy. Defines the strategy for distributing the parallel tasks. It can initialised as `new TaskSplitPolicyStatic()`, `new TaskSplitPolicyMode()`, `new TaskSplitPolicyRowSparseness()` or `new TaskSplitPolicyST()`. The semantics of each strategy can de found in [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://dx.doi.org/10.1007/s10115-016-0981-5). By default, it is set to `TaskSplitPolicyStatic`.
 ```java
 Configuration.policy = new TaskSplitPolicyST();
 ```
-* Granularity Factor. Needed for two policies. It defines the extend to which the operation is split into tasks, i.e. the granularity of the split operation. By default, it is set to 1.
+* Granularity Factor. Needed for two policies. It defines the extent to which the operation is split into tasks, i.e. the granularity of the split operation. By default, it is set to 1.
 ```java
 Configuration.GRANULARITY_FACTOR = _number;
 ```
@@ -216,7 +216,7 @@ System.out.println(C);
 Note that the mechanisms for distributing the tasks are almost transparent to the final user of the software.
 
 Console Output:
-```java
+```
 client process id: 38968
 Jun 18, 2016 11:41:54 PM matrix.distributionPolicy.TaskSplitPolicyMode getAlpha
 INFO: ----- SPARSITY - Avg 0.0 - st 0.0 - mode 0.0
@@ -255,13 +255,13 @@ Code: [TestMultiplicationDistributed.java](https://github.com/tommantonela/SMArt
 
 ## Operation Logging
 
-The software allows to log every performed operation by means of an instance of the Java `Logger` class located in the `Configuration` class. By default, the logger is set to logged everything. The logger can be disable by setting:
+The software allows logging every performed operation by means of an instance of the Java `Logger` class located in the `Configuration` class. By default, the logger is set to logged everything. The logger can be disable by setting:
 
 ```java
 Configuration.logger.setLevel(Level.OFF);
 ```
 
-At the beggining of each operation it is logged:
+At the begining of each operation, it is logged:
 * _opName_. Name of the operations.
 * _matrixType_. Representation used for the matrix.
 * _leftMatrixDim_. rows x columns
