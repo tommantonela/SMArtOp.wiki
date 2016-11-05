@@ -227,7 +227,7 @@ try {
 }
 ```
 
-GZip Matrix Example: [matrixA.csv](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.gzip)
+GZip Matrix Example: [matrixA.gzip](https://github.com/tommantonela/SMArtOp/blob/master/example-data/matrixA.gzip)
 
 Finally, matrices can be deserialised as follows:
 
