@@ -38,13 +38,7 @@ SMArtOp depends of two libraries:
 
 There are multiple alternatives to integrate _SMArtOp_ in your Java application.
 
-### 1. Adding the Jar to a new project
-
-1. Make sure you’ve downloaded [_SMArtOp_](https://github.com/tommantonela/SMArtOp).
-2. Create a new project in Eclipse. Find Java Build Path -> Libraries either during project creation or afterwards under “Package Explorer” -> RClick project -> Properties.
-3. “Add External Jars…” and select the downloaded smartop.jar.
-
-### 2. Building From Source with Maven
+### 1. Building From Source with Maven
 
 The project can be downloaded by means of the [.zip](https://github.com/tommantonela/SMArtOp/zipball/master) or [.tar](https://github.com/tommantonela/SMArtOp/tarball/master) file. In those cases, the downloaded file comprises a the sources and a POM file. In case you do not have Maven, [downloading](http://maven.apache.org/download.cgi) and [installing](http://maven.apache.org/install.html) instructions can be found on the [Maven webpage](http://maven.apache.org/).
 
@@ -63,11 +57,17 @@ Example in Eclipse.
 1. Go to File -> Import.
 2. From the dialog, select "Existing Maven Projects into Workspace".
 3. Click the radio button next to Select archive file and click the Browse button on the following dialog.
-4. Find the SMArtOp zip file and click "Open" to select it.
+4. Find the _SMArtOp_ zip file and click "Open" to select it.
 5. Click "Finish" to perform the import.
 6. To build. RClick -> Run As -> Maven Build -> goal: package.
 
 The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/downloads/packages/). Note that if you have a 64-bits system, then you should download and install the 64-bit version of Eclipse.
+
+### 2. Adding the Jar to a new Eclipse project
+
+1. Make sure you’ve downloaded [_SMArtOp_](https://github.com/tommantonela/SMArtOp/releases/latest).
+2. Create a new project in Eclipse. Find Java Build Path -> Libraries either during project creation or afterwards under “Package Explorer” -> RClick project -> Properties.
+3. “Add External Jars…” and select the downloaded smartop.jar.
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
