@@ -67,7 +67,7 @@ The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/dow
 
 1. Make sure you’ve downloaded [_SMArtOp_](https://github.com/tommantonela/SMArtOp/releases/latest).
 2. Create a new project in Eclipse. Find Java Build Path -> Libraries either during project creation or afterwards under “Package Explorer” -> RClick project -> Properties.
-3. “Add External Jars…” and select the downloaded smartop.jar.
+3. “Add External Jars…” and select the downloaded SMArtOp.jar.
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
