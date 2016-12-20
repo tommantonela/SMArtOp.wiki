@@ -33,4 +33,4 @@ The latest Neon Eclipse can be downloaded from [here](http://www.eclipse.org/dow
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Getting-Started)
 
-For creating your first coding example, check the page ["Hello Matrices!"](https://github.com/tommantonela/SMArtOp/wiki/Hello-Matrices).
+For creating your first coding example, check the page ["Hello Matrices!"](https://github.com/tommantonela/SMArtOp/wiki/"Hello-Matrices!").
