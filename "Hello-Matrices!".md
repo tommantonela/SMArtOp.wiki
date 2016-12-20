@@ -87,3 +87,21 @@ Code: [FirstUse.java](https://github.com/tommantonela/SMArtOp/blob/master/smarto
 You have now finished coding your first _SMArtOp_ application! You can continue coding by checking the supported [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices) and [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations), or even checking out a [feature selection application](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application) which leveraged on _SMArtOp_!
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Hello-Matrices)
+
+#### Executing examples from command line
+
+It is worth noting that all coding examples are included in the distributed jar in the `test` package. As a result, the coding examples can be directly run from the command line. For example, for running this example, the following command can be executed:
+`$ java -cp dist/SMArtOp-1.2.jar test.matrixCreation.FirstUse`
+Which would result in an output similar to the following:
+```
+Dec 20, 2016 1:51:16 PM matrix.matrixComp.MatrixComputationFD multiply
+INFO: opName: multiply-serial; matrixType: class matrix.factory.FactoryMatrixSparseHash; leftMatrixDim: 2x2; leftMatrixSparsity: 0.0; rightMatrixDim: 2x2; rightMatrixSparsity: 0.0; Tue Dec 20 13:51:15 ART 2016
+Dec 20, 2016 1:51:16 PM matrix.matrixComp.MatrixComputationFD multiply
+INFO: opName: multiply-serial; time: 890; policy null; Result dimensions: 2x2; Result sparsity: 0.0; Tue Dec 20 13:51:16 ART 2016
+Size: 2 x 2
+39.0 42.0
+114.0 123.0
+```
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Hello-Matrices)
+
