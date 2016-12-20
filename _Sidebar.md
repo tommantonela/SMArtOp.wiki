@@ -5,5 +5,6 @@
 * [Software Architecture](https://github.com/tommantonela/SMArtOp/wiki/Software-Architecture)
 * [Matrices](https://github.com/tommantonela/SMArtOp/wiki/Matrices)
 * [Matrix Operations](https://github.com/tommantonela/SMArtOp/wiki/Matrix-Operations)
-* [Comparison with other Software Libraries](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
 * [Advanced Application](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
+* [Comparison with other Software Libraries](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
+
