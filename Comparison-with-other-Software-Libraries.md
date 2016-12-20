@@ -19,6 +19,7 @@ Library | Data Type | Matrix Type | Available Operations | Execution Type
 [Cusp](https://developer.nvidia.com/cusp) | Double Float | Dense Sparse | Standard matrix operations. Matrix decompositions. Linear system solvers. Maximal independent set graph. Polynomial relaxation. Preconditioners. | GPU parallel.
 
 A more comprehensive description of the libraries can be found in [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://link.springer.com/article/10.1007/s10115-016-0981-5).
+It is worth noting that [MKL]( https://software.intel.com/en-us/intel-mkl) was not included in the library comparison due to several reasons. First, it limits the processor compatibility, i.e. it is validated for use with Intel and a selection of other processors. Second, according to [NVIDIA Cusp]( https://developer.nvidia.com/cusp), it was reported that Cusp and cuSPARSE achieve better performance than MKL.
 
 [Top](https://github.com/tommantonela/SMArtOp/wiki/Comparison-with-other-Software-Libraries)
 
