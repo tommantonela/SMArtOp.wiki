@@ -91,7 +91,9 @@ You have now finished coding your first _SMArtOp_ application! You can continue 
 #### Executing examples from command line
 
 It is worth noting that all coding examples are included in the distributed jar in the `test` package. As a result, the coding examples can be directly run from the command line. For example, for running this example, the following command can be executed:
-`$ java -cp dist/SMArtOp-1.2.jar test.matrixCreation.FirstUse`
+```
+$ java -cp dist/SMArtOp-1.2.jar test.matrixCreation.FirstUse
+```
 Which would result in an output similar to the following:
 ```
 Dec 20, 2016 1:51:16 PM matrix.matrixComp.MatrixComputationFD multiply
