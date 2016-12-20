@@ -16,7 +16,7 @@ In this context, the presented software can be used in the context of a feature 
 
 ![E](http://mathurl.com/zaaf86x.png)
 
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
 
 ## Dataset
 
@@ -34,7 +34,7 @@ Matrix  Multiplication III | ![MMII](http://mathurl.com/jpvc96t.png) | 8,546 x 8
 Matrix  Multiplication IV | ![MMIV](http://mathurl.com/zcg6aqb.png) | 8,546 x 8,546 | 99.47%
 Addition-Subtraction III | ![ASII](http://mathurl.com/jukt5ee.png) | 8,546 x 8,546 | 66.95%
 
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
 
 ## Coding Example
 
@@ -66,7 +66,7 @@ Note that the presented example does not include neither the setting of the `Mat
 
 Code: The definition of the B matrix according to the CoPost hypothesis can be found in [CoPost.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/featureSelection/CoPost.java).
 
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
 
 ## Complete Feature Selection Application Example
 
@@ -92,7 +92,7 @@ The path to the properties file is the unique parameter that the execution of th
 
 Code: The complete implementation of the Feature Selection Technique can be found in [TangSelection.java](https://github.com/tommantonela/SMArtOp/blob/master/smartop/src/test/featureSelection/TangSelection.java).
 
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
 
 ## Experimental Results
 
@@ -102,4 +102,27 @@ A more comprehensive description of the evaluation of the software considering t
 
 * A. Tommasel, C. Mateos, D. Godoy, and A. Zunino. [Sparse-matrix arithmetic operations in computer clusters: A text feature selection application](http://dx.doi.org/10.1109/ARGENCON.2014.6868535). In Proceedings of the 2nd IEEE ARGENCON, pages 458–463, June 2014. 
 
-[Top](https://github.com/tommantonela/SMArtOp/wiki/Advance-Application)
+Such experimental evaluation aimed at assessing the performance of the diverse strategies on which _SMArtOp_ is based for distributing the execution of the sparse-matrix operations in computer clusters. Those strategies determine the number of parallel tasks to be created and can be defined as:
+
+_Static_. This is the simplest strategy as it only depends on a constant value that allows the creation of an arbitrary number of tasks.
+
+_Row-Sparseness_. This strategy aims at capturing the sparseness of each particular row by considering the mean row sparseness of the matrix. As a low row sparseness value would indicate highly populated rows, which can imply a higher number of operations to be performed, the number of elements (rows or non-zeros) per tasks should decrease.
+
+_Row-Sparseness Standard Deviation (Row-Sparseness-SD)_. Since all data points are used to compute the mean of a distribution, outliers can affect the accuracy of results. This strategy aims at considering the standard deviation of the data distribution in order to add information regarding the existence of outliers. The standard
+deviation measures the dispersion of data from the mean. A low deviation indicates that the data points are close to the mean, whereas a high σ indicates that the data points are spread over a large range of values.
+
+_Row-Sparseness Mode (Mode)_. The mode of a data distribution can be defined as the most frequent value, which in this case can be defined as the most frequent row sparseness value.
+
+The results for the baselines (namely, the sequential and the multi-threaded executions) and the four novel strategies are presented. In the case of the _Static_ strategy, two values for the Granularity-Factor were evaluated, 1 (named _Static-1_) and an arbitrary value of 30 (named _Static-30_). Additionally, two alternatives for each of the strategies based on computing the PF-NZ were considered. The non-zero elements to assign to each task can be selected either by considering the random order of rows (_PF-NZr_) or by sorting them in ascending order according to their number of nonzero elements (_PF-NZs_). Although the number of non-zero elements per tasks is equally computed in both alternatives, sorting rows might change the number and distribution of rows among tasks, which could in turn affect the transfer and communication times involved in performing each task, and then the overall performance of the strategy. For example, if the rows are sorted in ascending order of non-zero elements, the first tasks would include a greater number of rows as they are the most sparse ones, whereas the last tasks would include a lower number of rows as they are the most dense ones. In total, nineteen evaluation cases were considered. All the presented strategies were executed at least five times, so that the mean execution times are reported. The standard deviation of the execution times was lower than a 0.06% in all cases.
+
+[[]]
+
+The Figure ([click]() to enlarge) compares the results obtained for the matrix representations tested for the `B` matrix. The results include the data transfer and storage times, and the computing time of the PF, when applicable. As the figures show, the performance of the Trove-based implementation was superior to the HashMap-based implementation in all cases, improving results from a 7% when considering the Serial execution, up to a 48%when considering the three different alternatives of the Static-30 strategy. In addition, the improvements in execution times of the proposed strategies achieved differences up to a 91% when considering the best performing strategies (_Row-SparsenessPF-R, Row-SparsenessPF-NZ_) regarding the Serial execution. Considering the two used matrix representations, the performance difference could be explained in terms of different network transfer and storage times, and thus, it can be stated that the different matrix representations have different storage needs.
+
+[[]]
+
+Additionally, the Figure ([click]() to enlarge) presents the execution times of each operation for the Serial, Multi-Thread and PF-R and PF-NZ-based strategies using the Trove-based implementation. The strategies based on distributed executions achieved the best results for most of the operations. The only exception was the Addition-Subtraction III operation, in which the Serial execution outperformed the Multi-Thread execution and all but one distributed executions. The matrix corresponding to that operation was the smallest matrix and one of the least sparse ones (66 %), and consequently, the one that required more accesses to elements to complete the operation. 
+Additionally, more data needed to be transferred as rows were also less sparse, negatively affecting the transfer and communication times of the distributed executions. Conversely, when considering the Addition–Subtraction II operation, the best results were achieved by the distributed executions. An analysis of the result matrix showed that the sparseness level was close to 99%. These results confirmed the impact that the sparseness level has on the performance of operations as it affects network transfer and storage requirements. In summary, the distributed executions outperformed the serial execution by a 74% in the worst-case (_Matrix-Multiplication I_) and a 94% in the best-case (_Addition–Subtraction II_), and outperformed the best performing Multi-Thread execution by a 54% in the most time-consuming operation (_Matrix-Multiplication III_) and a 98.79% in the best-case (_Addition–Subtraction II_), when considering the best overall strategy for computing `B` (_Row-SparsenessPF-R_). As regards the distributed executions, the worst overall results were obtained for the _Static-1PF-R_ strategy, which was closely followed by _Static-1PF-NZr_, stating the importance of considering the intrinsic characteristics of the operations to be performed, in conjunction with those of the matrices involved. Oppositely, the best overall results were obtained for both the Row-_SparsenessPF-R_ and _Row-SparsenessPF-NZr_ strategies, outperforming the other strategies by a 40%. With respect to the individual operations, _Row-SparsenessPF-R_ also achieved the best results for most of the operations with differences up to a 5% in the most time-consuming operation (_Matrix-Multiplication III_), reinforcing the importance of considering the matrix characteristics for distributing the parallel tasks, particularly the mean row sparseness. Although all the strategies based on both _PF-R_ and _PF-NZ_ outperformed the _Serial_ and _Multi-Thread_ executions, the results obtained by computing the _PF-NZ_ were slightly superior than the performance obtained by computing the _PF-R_ for all the presented strategies, with differences up to a 4% regarding the _Static-1_ strategy. This could be explained in terms of the intrinsic characteristics of the data collection. As the Digg data collection presents a balanced distribution of features among posts, the resulting matrices also present a balanced distribution of non-zero elements among rows. In this context, computing the _PF-R_ by considering the number of rows per task or computing the _PF-NZ_ by considering the number of non-zeros per task achieved similar row distributions and thus similar number of individual operations to perform per task.
+
+
+[Top](https://github.com/tommantonela/SMArtOp/wiki/Advanced-Application)
