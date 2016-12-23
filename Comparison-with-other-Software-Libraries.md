@@ -2,7 +2,7 @@ This page presents results of comparing SMArtOp's performance for the described 
 
 ## Linear Algebra Libraries
 
-The performance of SMArtOp was compared to that of eight software libraries written in both C++ and Java. The main characteristics of the selected libraries are summarised as follows.
+The performance of SMArtOp was compared to that of twelve software libraries written in both C++ and Java. The main characteristics of the selected libraries are summarised as follows.
 
 Library | Data Type | Matrix Type | Available Operations | Execution Type
 | --- | --- | --- | --- | --- |
