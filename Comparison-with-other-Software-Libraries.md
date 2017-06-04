@@ -18,6 +18,9 @@ Library | Data Type | Matrix Type | Available Operations | Execution Type
 [ND4j](http://nd4j.org/) | Float | Dense | Linear algebra and signal processing functions. | CPU depends on the underlying BLAS library. GPU parallel.
 [Cusp](https://developer.nvidia.com/cusp) | Double Float | Dense Sparse | Standard matrix operations. Matrix decompositions. Linear system solvers. Maximal independent set graph. Polynomial relaxation. Preconditioners. | GPU parallel.
 [MKL](https://software.intel.com/en-us/intel-mkl) | Double Float Integer Long | Dense Sparse | Same as BLAS. | Sequential and Multi-thread.
+[numpy](http://www.numpy.org/) | int boolean float double long complex | Dense | Same as BLAS. | Depends on BLAS.
+[scipy](https://www.scipy.org/) | int boolean float double long complex | Sparse | Same as BLAS. | Depends on BLAS.
+[PETSc](http://www.mcs.anl.gov/petsc/) | double complex float long int | Dense Sparse | Same as BLAS. | Sequential and Parallel.
 
 A more comprehensive description of the libraries can be found in [A Distributed Approach for Accelerating Sparse-matrix Arithmetic Operations for High-dimensional Feature Selection](http://link.springer.com/article/10.1007/s10115-016-0981-5).
 
