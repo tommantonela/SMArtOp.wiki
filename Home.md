@@ -8,8 +8,11 @@ Welcome to the _SMArtOp_ wiki! _SMArtOp_ is a Java library for dividing the proc
 * Traditional arithmetic operations between matrices (addition, subtraction, multiplication, multiplication by scalar, inverse, transpose).
 * Sequential, multi-threaded and distributed implementations of operations.
 * Matrix decompositions.
+
 * Great performance.
 * Object-oriented API.
+* Hardware Independent.
+* Independent from Network Structure.
 
 ## Documentation
 
